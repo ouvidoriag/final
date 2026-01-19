@@ -1,0 +1,16 @@
+node_modules/
+.env
+.npmrc
+.DS_Store
+.gemini/
+.idea/
+.vscode/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+tmp/
+temp/
+coverage/
+dist/
+build/
