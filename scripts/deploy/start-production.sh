@@ -170,18 +170,14 @@ echo ""
 echo -e "${BLUE}🚀 Passo 6: Iniciando aplicação com PM2...${NC}"
 
 # Verificar se existe ecosystem.config.js
+# Verificar se existe ecosystem.config.js (Prioridade)
 if [[ -f ecosystem.config.js ]]; then
     echo -e "${CYAN}  Usando ecosystem.config.js...${NC}"
     pm2 start ecosystem.config.js
 else
-    echo -e "${CYAN}  Iniciando diretamente...${NC}"
-    pm2 start src/server.js \
-        --name "$APP_NAME" \
-        --instances 2 \
-        --exec-mode cluster \
-        --max-memory-restart 1G \
-        --node-args="--max-old-space-size=2048" \
-        --env production
+    # Fallback simplificado (sem cluster mode para evitar erro de compatibilidade se ecosystem falhar)
+    echo -e "${YELLOW}  ⚠️ ecosystem.config.js não encontrado. Iniciando modo simples...${NC}"
+    pm2 start src/server.js --name "$APP_NAME" --env production
 fi
 
 echo -e "${GREEN}  ✓ Aplicação iniciada${NC}"
