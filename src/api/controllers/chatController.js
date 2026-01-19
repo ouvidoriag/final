@@ -11,7 +11,6 @@
  * - Busca inteligente e abrangente de dados
  * - Prompt system super poderoso
  * 
- * REFATORAÇÃO: Prisma → Mongoose
  * Data: 03/12/2025
  * CÉREBRO X-3
  */
@@ -41,7 +40,8 @@ import {
 import {
   analyzeUserPatterns,
   adaptResponseToUser,
-  generatePersonalizedSuggestion
+  generatePersonalizedSuggestion,
+  getSuggestions // Adicionado import que faltava ou mock
 } from '../../utils/cora/coraMemory.js';
 import ChatMessage from '../../models/ChatMessage.model.js';
 import Record from '../../models/Record.model.js';

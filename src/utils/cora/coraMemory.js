@@ -160,3 +160,25 @@ export function generatePersonalizedSuggestion(patterns) {
   return sugestoes[topTipo[0]]?.[topTema[0]] || null;
 }
 
+/**
+ * Obter sugestões gerais de perguntas
+ * @param {string} context - Contexto (ouvidoria, zeladoria, etc)
+ * @param {number} limit - Limite de sugestões
+ */
+export async function getSuggestions(context = 'ouvidoria', limit = 5) {
+  const suggestions = [
+    'Qual o total de manifestações este mês?',
+    'Quais as 5 secretarias com mais demandas?',
+    'Qual o tempo médio de resposta?',
+    'Quais os bairros com mais reclamações?',
+    'Houve aumento de demandas em relação ao mês anterior?',
+    'Quais os temas mais frequentes na Saúde?',
+    'Mostre o ranking de reclamações por assunto',
+    'Quantos protocolos estão vencidos?',
+    'Qual a eficiência de resolução da Zeladoria?',
+    'Como está a distribuição por canal de atendimento?'
+  ];
+
+  // Randomizar e limitar
+  return suggestions.sort(() => 0.5 - Math.random()).slice(0, limit);
+}

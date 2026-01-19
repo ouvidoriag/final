@@ -712,11 +712,22 @@ export async function getSystemStats(req, res) {
  * - Normaliza e atualiza banco de dados
  */
 export async function executePipeline(req, res) {
+  let keepAliveInterval = null;
+
+  // Função para limpar o intervalo (definida no escopo superior)
+  const cleanupKeepAlive = () => {
+    if (keepAliveInterval) {
+      clearInterval(keepAliveInterval);
+      keepAliveInterval = null;
+    }
+  };
+
   // Configurar timeout de 5 minutos (300000ms)
   const TIMEOUT_MS = 5 * 60 * 1000;
   const timeoutId = setTimeout(() => {
     if (!res.headersSent) {
       logger.error('❌ Timeout ao executar pipeline (5 minutos)');
+      cleanupKeepAlive(); // Agora seguro chamar
       res.status(504).json({
         success: false,
         message: 'Timeout: Pipeline demorou mais de 5 minutos para executar',
@@ -725,16 +736,6 @@ export async function executePipeline(req, res) {
       });
     }
   }, TIMEOUT_MS);
-
-  let keepAliveInterval = null;
-
-  // Limpar intervalo quando terminar (em qualquer situação)
-  const cleanupKeepAlive = () => {
-    if (keepAliveInterval) {
-      clearInterval(keepAliveInterval);
-      keepAliveInterval = null;
-    }
-  };
 
   try {
     logger.info('🚀 Iniciando pipeline completo de atualização do banco de dados...');
