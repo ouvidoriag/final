@@ -3,27 +3,13 @@
  */
 
 import express from 'express';
-import { register, login, logout, getCurrentUser } from '../controllers/authController.js';
-import { requireAuth } from '../middleware/authMiddleware.js';
+import AuthRoutes from '../../modules/auth/routes/AuthRoutes.js';
 
 export default function authRoutes(prisma) {
   const router = express.Router();
 
-  // router.use removido - controllers não usam mais req.prisma
-
-  // POST /api/auth/register
-  router.post('/register', register);
-
-  // POST /api/auth/login
-  router.post('/login', login);
-
-  // POST /api/auth/logout
-  router.post('/logout', requireAuth, logout);
-
-  // GET /api/auth/me - Informações do usuário autenticado
-  // Não usa requireAuth para evitar loops de redirecionamento
-  router.get('/me', getCurrentUser);
+  // Usar novo módulo Auth
+  router.use('/', AuthRoutes);
 
   return router;
 }
-

@@ -1,3 +1,14 @@
+## ESCOPO FECHADO
+Este refactor NÃO irá:
+- Alterar contratos de API
+- Alterar formato de token
+- Alterar hashing existente
+- Introduzir novas features
+
+Objetivo único: mover lógica sensível para AuthService.
+
+---
+
 # 🚨 PROMPT OFICIAL - REFACTORAÇÃO DO AUTH MODULE (P0)
 
 **Status:** 🎯 PRONTO PARA EXECUÇÃO  
