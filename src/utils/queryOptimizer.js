@@ -3,10 +3,6 @@
  * Usa agregações do banco de dados em vez de processar em memória
  * Muito mais rápido e eficiente
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import { getDataCriacao } from './formatting/dateUtils.js';
 import Record from '../models/Record.model.js';
@@ -47,8 +43,7 @@ export function getDateFilter() {
 
 /**
  * Obter filtro de data otimizado para MongoDB (últimos 24 meses)
- * REFATORAÇÃO: Prisma → Mongoose
- */
+ 
 export function getDateFilterMongo() {
   const today = new Date();
   const twoYearsAgo = new Date(today);
@@ -66,10 +61,7 @@ export function getDateFilterMongo() {
 
 /**
  * Agregação otimizada usando MongoDB aggregation (muito mais rápido)
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
+ 
 export async function optimizedGroupBy(prisma, field, where = {}, options = {}) {
   const { limit, sortBy = 'count', sortOrder = 'desc', dateFilter = true } = options;
 
@@ -122,10 +114,7 @@ export async function optimizedGroupBy(prisma, field, where = {}, options = {}) 
 
 /**
  * Fallback: agregação em memória usando Mongoose (mais lento, mas funciona sempre)
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
+ 
 async function fallbackGroupBy(prisma, field, where = {}, options = {}) {
   const { limit, dateFilter = true } = options;
 
@@ -173,10 +162,7 @@ async function fallbackGroupBy(prisma, field, where = {}, options = {}) {
 
 /**
  * Agregação por mês otimizada usando MongoDB aggregation
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
+ 
 export async function optimizedGroupByMonth(prisma, where = {}, options = {}) {
   const { limit = 24, dateFilter = true } = options; // Últimos 24 meses por padrão
 
@@ -282,10 +268,7 @@ export async function optimizedGroupByMonth(prisma, where = {}, options = {}) {
 
 /**
  * Fallback: agregação por mês em memória usando Mongoose
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
+ 
 async function fallbackGroupByMonth(prisma, where = {}, options = {}) {
   const { limit = 24, dateFilter = true } = options;
 
@@ -348,10 +331,7 @@ async function fallbackGroupByMonth(prisma, where = {}, options = {}) {
 
 /**
  * Contagem otimizada usando countDocuments do Mongoose
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
+ 
 export async function optimizedCount(prisma, where = {}) {
   const filter = Object.keys(where).length > 0 ? where : {};
   return await Record.countDocuments(filter);
@@ -359,10 +339,7 @@ export async function optimizedCount(prisma, where = {}) {
 
 /**
  * Valores distintos otimizados usando MongoDB aggregation
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
+ 
 export async function optimizedDistinct(prisma, field, where = {}, options = {}) {
   const { limit = 1000, dateFilter = true } = options;
 
@@ -479,10 +456,7 @@ export async function optimizedDistinct(prisma, field, where = {}, options = {})
 
 /**
  * Agregação cruzada otimizada usando MongoDB aggregation (ex: por órgão e mês)
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
+ 
 export async function optimizedCrossAggregation(prisma, field1, field2, where = {}, options = {}) {
   const { dateFilter = true, limit = 10000 } = options;
 

@@ -3,10 +3,6 @@
  * /api/vencimento
  * Busca protocolos próximos de vencer ou já vencidos
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import logger from '../../utils/logger.js';
 import { withCache } from '../../utils/formatting/responseHelper.js';

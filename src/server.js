@@ -28,11 +28,17 @@ import { configureCompression } from './middleware/compression.js';
 import { MongoClient } from 'mongodb';
 import mongoose from 'mongoose';
 
+// Importar sistema de erros unificado
+import { globalErrorHandler, setupGlobalErrorHandlers } from './shared/middleware/errorHandler.js';
+
+// Configurar handlers globais de erro
+setupGlobalErrorHandlers();
+import { initializeDatabase, closeDatabase } from './config/database.js';
+import { logger } from './utils/logger.js';
+
 // Importar rotas organizadas
 import apiRoutes from './api/routes/index.js';
 import authRoutes from './api/routes/auth.js';
-import { initializeDatabase, closeDatabase } from './config/database.js';
-import { logger } from './utils/logger.js';
 
 // Importar models Mongoose (para garantir que estão registrados)
 import './models/index.js';
@@ -482,6 +488,11 @@ process.on('SIGTERM', async () => {
       logger.warn('⚠️ Erro ao iniciar ChangeStream Watcher:', error.message);
       logger.warn('⚠️ Cache não será invalidado automaticamente, mas sistema continuará funcionando');
     }
+
+    // ============================================
+    // Middleware global de erros (DEVE ser o último)
+    // ============================================
+    app.use(globalErrorHandler);
 
     // ============================================
     // Iniciar servidor

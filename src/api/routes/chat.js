@@ -1,14 +1,4 @@
-/**
- * Rotas de chat
- * Endpoints para sistema de mensagens e chat
- * 
- * Endpoints:
- * - GET /api/chat/messages - Listar mensagens do chat
- * - POST /api/chat/messages - Criar nova mensagem
- * 
- * @param {*} prisma - Parâmetro mantido para compatibilidade (não usado - sistema migrado para Mongoose)
- * @returns {express.Router} Router configurado
- */
+
 
 import express from 'express';
 import * as chatController from '../controllers/chatController.js';

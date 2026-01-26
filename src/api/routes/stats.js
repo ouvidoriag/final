@@ -1,21 +1,4 @@
-/**
- * Rotas de estatísticas
- * Endpoints para análises estatísticas e métricas de tempo
- * 
- * Endpoints:
- * - GET /api/stats/average-time - Tempo médio de resolução
- * - GET /api/stats/average-time/by-day - Tempo médio por dia
- * - GET /api/stats/average-time/by-week - Tempo médio por semana
- * - GET /api/stats/average-time/by-month - Tempo médio por mês
- * - GET /api/stats/average-time/stats - Estatísticas de tempo (média, mediana, etc.)
- * - GET /api/stats/average-time/by-unit - Tempo médio por unidade
- * - GET /api/stats/average-time/by-month-unit - Tempo médio por mês e unidade
- * - GET /api/stats/status-overview - Visão geral de status
- * 
- * @param {*} prisma - Parâmetro mantido para compatibilidade (não usado - sistema migrado para Mongoose)
- * @param {Function} getMongoClient - Função para obter cliente MongoDB
- * @returns {express.Router} Router configurado
- */
+
 
 import express from 'express';
 import * as statsController from '../controllers/statsController.js';

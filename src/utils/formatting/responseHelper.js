@@ -1,16 +1,6 @@
 /**
  * Helper para respostas da API com cache
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * REFATORAÇÃO FASE 4: Documentação de uso
- * Data: 03/12/2025 (Atualizado: 09/12/2025)
- * CÉREBRO X-3
- * 
- * GUIA DE USO:
- * - Use para endpoints HTTP estáticos ou semi-estáticos
- * - NÃO use se a função interna já usa withSmartCache (evitar cache duplo)
- * - Ver: docs/system/GUIA_DECISAO_CACHE.md
- */
 
 import { withDbCache } from '../cache/dbCache.js';
 import { logger } from '../logger.js';

@@ -10,10 +10,7 @@ let tarefaAgendada = null;
 
 /**
  * Executar verificação de notificações
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
+ 
 async function executarVerificacao() {
   console.log('⏰ Iniciando verificação agendada de notificações...');
   
@@ -41,11 +38,7 @@ async function executarVerificacao() {
 /**
  * Iniciar scheduler
  * Executa verificações diárias às 8h da manhã
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- * @param {*} prismaClient - Parâmetro mantido para compatibilidade (não usado - sistema migrado para Mongoose)
- */
+ 
 export function iniciarScheduler(prismaClient) {
   // REFATORAÇÃO: prisma não é mais necessário, mas mantido para compatibilidade
   

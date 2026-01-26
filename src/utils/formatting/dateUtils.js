@@ -1,56 +1,4 @@
-/**
- * Sistema Global de Normalização de Datas
- * Usado por TODAS as APIs e páginas do sistema
- */
 
-/**
- * Normaliza qualquer formato de data para YYYY-MM-DD
- * @param {any} dateInput - Data em qualquer formato
- * @returns {string|null} - Data normalizada em formato YYYY-MM-DD ou null se inválida
- */
-export function normalizeDate(dateInput) {
-  if (!dateInput) return null;
-  
-  // Se for objeto Date, converter para YYYY-MM-DD
-  if (dateInput instanceof Date) {
-    if (isNaN(dateInput.getTime())) return null;
-    return dateInput.toISOString().slice(0, 10);
-  }
-  
-  // Se for objeto com propriedades de data (MongoDB Date)
-  if (typeof dateInput === 'object' && dateInput !== null) {
-    try {
-      const date = new Date(dateInput);
-      if (!isNaN(date.getTime())) {
-        return date.toISOString().slice(0, 10);
-      }
-    } catch (e) {
-      // Ignorar erro
-    }
-  }
-  
-  const str = String(dateInput).trim();
-  if (!str || str === 'null' || str === 'undefined') return null;
-  
-  // Formato YYYY-MM-DD (já está no formato correto)
-  if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
-  
-  // Formato ISO com hora (2025-01-06T03:00:28.000Z) - EXTRAIR APENAS A DATA
-  const isoMatch = str.match(/^(\d{4}-\d{2}-\d{2})/);
-  if (isoMatch) return isoMatch[1];
-  
-  // Formato DD/MM/YYYY
-  const match = str.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-  if (match) return `${match[3]}-${match[2]}-${match[1]}`;
-  
-  return null;
-}
-
-/**
- * Obtém a data de criação de um registro usando a ordem de prioridade
- * @param {Object} record - Registro do Prisma
- * @returns {string|null} - Data de criação em formato YYYY-MM-DD ou null
- */
 export function getDataCriacao(record) {
   // Prioridade 1: dataCriacaoIso (se disponível e válida)
   if (record.dataCriacaoIso) {
@@ -73,11 +21,6 @@ export function getDataCriacao(record) {
   return null;
 }
 
-/**
- * Obtém a data de conclusão de um registro usando a ordem de prioridade
- * @param {Object} record - Registro do Prisma
- * @returns {string|null} - Data de conclusão em formato YYYY-MM-DD ou null
- */
 export function getDataConclusao(record) {
   // Prioridade 1: dataConclusaoIso (se disponível e válida)
   if (record.dataConclusaoIso) {
@@ -100,11 +43,6 @@ export function getDataConclusao(record) {
   return null;
 }
 
-/**
- * Obtém o mês de um registro baseado na data de criação
- * @param {Object} record - Registro do Prisma
- * @returns {string|null} - Mês no formato YYYY-MM ou null
- */
 export function getMes(record) {
   const dataCriacao = getDataCriacao(record);
   if (dataCriacao) {
@@ -113,11 +51,6 @@ export function getMes(record) {
   return null;
 }
 
-/**
- * Verifica se um registro está concluído
- * @param {Object} record - Registro do Prisma
- * @returns {boolean} - true se o registro está concluído
- */
 export function isConcluido(record) {
   // Verificar se tem data de conclusão
   if (getDataConclusao(record)) return true;
@@ -132,12 +65,6 @@ export function isConcluido(record) {
          status.includes('arquivamento');
 }
 
-/**
- * Calcula o tempo de resolução em dias usando a ordem de prioridade
- * @param {Object} record - Registro do Prisma
- * @param {boolean} incluirZero - Se true, inclui valores zero
- * @returns {number|null} - Tempo de resolução em dias ou null se não puder calcular
- */
 export function getTempoResolucaoEmDias(record, incluirZero = true) {
   // Prioridade 1: tempoDeResolucaoEmDias (campo direto)
   if (record.tempoDeResolucaoEmDias !== null && record.tempoDeResolucaoEmDias !== undefined && record.tempoDeResolucaoEmDias !== '') {

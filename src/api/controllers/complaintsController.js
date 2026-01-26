@@ -2,10 +2,6 @@
  * Controller para /api/complaints-denunciations
  * Reclamações e denúncias
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import { withCache } from '../../utils/formatting/responseHelper.js';
 import Record from '../../models/Record.model.js';

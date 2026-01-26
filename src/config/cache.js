@@ -1,10 +1,6 @@
 /**
  * Configuração e inicialização do sistema de cache
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import cacheManager from '../utils/cache/cacheManager.js';
 import { buildUniversalCache, scheduleDailyUpdate } from '../utils/cache/cacheBuilder.js';

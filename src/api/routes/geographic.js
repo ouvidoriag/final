@@ -1,39 +1,4 @@
-/**
- * Rotas geográficas
- * Endpoints para dados geográficos: secretarias, distritos, bairros, unidades de saúde
- * 
- * Endpoints:
- * Secretarias:
- * - GET /api/secretarias - Listar todas secretarias
- * - GET /api/secretarias/:district - Secretarias por distrito
- * 
- * Distritos:
- * - GET /api/distritos - Listar todos distritos
- * - GET /api/distritos/:code - Distrito por código
- * - GET /api/distritos/:code/stats - Estatísticas de distrito
- * 
- * Bairros:
- * - GET /api/bairros - Listar bairros (com filtro opcional por distrito)
- * 
- * Unidades de Saúde:
- * - GET /api/unidades-saude - Listar unidades (com filtros: distrito, tipo, bairro)
- * - GET /api/unidades-saude/por-distrito - Agrupar por distrito
- * - GET /api/unidades-saude/por-bairro - Agrupar por bairro
- * - GET /api/unidades-saude/por-tipo - Agrupar por tipo
- * 
- * Saúde:
- * - GET /api/saude/manifestacoes - Manifestações relacionadas a saúde
- * - GET /api/saude/por-distrito - Saúde por distrito
- * - GET /api/saude/por-tema - Saúde por tema
- * - GET /api/saude/por-unidade - Saúde por unidade
- * 
- * Debug:
- * - GET /api/debug/district-mapping - Testar mapeamento de endereços
- * - POST /api/debug/district-mapping-batch - Testar mapeamento em lote
- * 
- * @param {*} prisma - Parâmetro mantido para compatibilidade (não usado - sistema migrado para Mongoose)
- * @returns {express.Router} Router configurado
- */
+
 
 import express from 'express';
 import * as geographicController from '../controllers/geographicController.js';

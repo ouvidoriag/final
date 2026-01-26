@@ -2,10 +2,6 @@
  * Controller para /api/records
  * Listagem paginada de registros
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import { safeQuery } from '../../utils/formatting/responseHelper.js';
 import Record from '../../models/Record.model.js';

@@ -2,10 +2,6 @@
  * Controllers Geográficos
  * Secretarias, Distritos, Bairros, Unidades de Saúde, Saúde
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import { safeQuery, withCache } from '../../utils/formatting/responseHelper.js';
 import { detectDistrictByAddress, mapAddressesToDistricts, getMappingStats } from '../../utils/formatting/districtMapper.js';

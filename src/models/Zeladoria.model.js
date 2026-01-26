@@ -1,21 +1,4 @@
-/**
- * Model: Zeladoria
- * 
- * Substitui: Prisma Zeladoria model
- * Collection: zeladoria
- * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
-import mongoose from 'mongoose';
-
-const { Schema } = mongoose;
-
-/**
- * Schema Zeladoria - Dados de Zeladoria
- */
 const zeladoriaSchema = new Schema({
   // Campo JSON completo (mantido para compatibilidade)
   data: {

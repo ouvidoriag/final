@@ -9,7 +9,6 @@ import { requireAuth } from '../middleware/authMiddleware.js';
 export default function authRoutes(prisma) {
   const router = express.Router();
 
-  // REFATORAÇÃO: Prisma → Mongoose (controllers já migrados, não precisam mais de prisma)
   // router.use removido - controllers não usam mais req.prisma
 
   // POST /api/auth/register

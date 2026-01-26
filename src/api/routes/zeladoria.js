@@ -1,22 +1,4 @@
-/**
- * Rotas de Zeladoria
- * Endpoints para dados de Zeladoria
- * 
- * Endpoints:
- * - GET /api/zeladoria/summary - Resumo geral
- * - GET /api/zeladoria/count-by - Contagem por campo
- * - GET /api/zeladoria/by-month - Agregação por mês
- * - GET /api/zeladoria/time-series - Série temporal
- * - GET /api/zeladoria/records - Lista de registros
- * - GET /api/zeladoria/stats - Estatísticas gerais
- * - GET /api/zeladoria/by-status-month - Status por mês
- * - GET /api/zeladoria/by-categoria-departamento - Categoria por Departamento
- * - GET /api/zeladoria/geographic - Dados geográficos
- * 
- * @param {*} prisma - Parâmetro mantido para compatibilidade (não usado - sistema migrado para Mongoose)
- * @param {Function} getMongoClient - Função para obter cliente MongoDB
- * @returns {express.Router} Router configurado
- */
+
 
 import express from 'express';
 import * as zeladoriaController from '../controllers/zeladoriaController.js';
@@ -126,7 +108,6 @@ export default function zeladoriaRoutes() {
    * Filtrar registros de Zeladoria
    */
   router.post('/filter', (req, res) => zeladoriaController.filter(req, res));
-
 
   return router;
 }

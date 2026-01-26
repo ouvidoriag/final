@@ -88,10 +88,7 @@ const ENDPOINT_PIPELINES = {
 
 /**
  * Executar uma requisição individual
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
+ 
 async function executeRequest(name, filters, getMongoClient) {
   const endpointConfig = ENDPOINT_PIPELINES[name];
 

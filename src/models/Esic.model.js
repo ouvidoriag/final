@@ -3,13 +3,6 @@
  * 
  * Collection: esic
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- * 
- * Campos baseados no CSV de e-SIC, ignorando:
- * - pix, tipo de pix, cpf
- */
 
 import mongoose from 'mongoose';
 

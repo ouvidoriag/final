@@ -1,24 +1,4 @@
-/**
- * Model: Record (Ouvidoria - Principal)
- * 
- * Substitui: Prisma Record model
- * Collection: records
- * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
-import mongoose from 'mongoose';
-
-const { Schema } = mongoose;
-
-/**
- * Schema Record - Manifestações/Ouvidoria
- * 
- * Mantém TODOS os campos e índices do Prisma original
- * Adiciona validações Mongoose e métodos úteis
- */
 const recordSchema = new Schema({
   // Campo JSON completo (mantido para compatibilidade)
   data: {

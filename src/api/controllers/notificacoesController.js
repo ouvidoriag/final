@@ -8,10 +8,6 @@
  * - GET /api/notificacoes/vencimentos - Busca vencimentos (otimizado, apenas visualização)
  * - POST /api/notificacoes/enviar-selecionados - Envia emails para secretarias selecionadas
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import { withCache, safeQuery } from '../../utils/formatting/responseHelper.js';
 import { getDataCriacao, isConcluido } from '../../utils/formatting/dateUtils.js';

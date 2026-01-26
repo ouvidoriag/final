@@ -5,10 +5,6 @@
  * - GET /api/secretarias-info         -> Lista todas as secretarias com dados básicos
  * - GET /api/secretarias-info/:id     -> Detalhes de uma secretaria específica
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import { withCache, safeQuery } from '../../utils/formatting/responseHelper.js';
 import SecretariaInfo from '../../models/SecretariaInfo.model.js';
@@ -89,5 +85,4 @@ export async function getSecretariaInfoById(req, res) {
     return result;
   });
 }
-
 

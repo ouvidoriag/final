@@ -2,13 +2,6 @@
  * Controller de Filtros
  * POST /api/filter
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- * 
- * OTIMIZAÇÃO: Usa MongoDB Native para queries mais eficientes
- * Suporta paginação cursor-based opcional
- */
 
 import { getNormalizedField } from '../../utils/formatting/fieldMapper.js';
 import { paginateWithCursor } from '../../utils/cursorPagination.js';

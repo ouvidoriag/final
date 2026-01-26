@@ -2,10 +2,6 @@
  * Controllers de Cache
  * /api/cache/*
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import { safeQuery } from '../../utils/formatting/responseHelper.js';
 import { getCacheStats, cleanExpiredCache, clearAllDbCache } from '../../utils/cache/dbCache.js';

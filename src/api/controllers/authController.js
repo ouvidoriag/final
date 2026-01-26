@@ -2,10 +2,6 @@
  * Controller de Autenticação
  * Gerencia login, logout e verificação de sessão
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import bcrypt from 'bcrypt';
 import mongoose from 'mongoose';

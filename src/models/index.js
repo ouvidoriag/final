@@ -1,10 +1,6 @@
 /**
  * Models Index - Export Centralizado
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 // Importar todos os models
 import Record from './Record.model.js';

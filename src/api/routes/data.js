@@ -1,24 +1,4 @@
-/**
- * Rotas de dados gerais
- * Endpoints principais para acesso a dados do sistema
- * 
- * Endpoints:
- * - GET /api/summary - Resumo geral com KPIs
- * - GET /api/dashboard-data - Dados completos para dashboard
- * - GET /api/records - Lista paginada de registros
- * - GET /api/distinct - Valores distintos de um campo
- * - GET /api/unit/:unitName - Dados de uma unidade específica
- * - GET /api/complaints-denunciations - Reclamações e denúncias
- * - GET /api/sla/summary - Resumo de SLA (concluídos, verde, amarelo, vermelho)
- * - POST /api/filter - Filtro dinâmico de registros
- * - GET /api/meta/aliases - Metadados e aliases de campos
- * - POST /api/chat/reindex - Reindexar contexto do chat
- * - GET /api/export/database - Exportar dados do banco
- * 
- * @param {*} prisma - Parâmetro mantido para compatibilidade (não usado - sistema migrado para Mongoose)
- * @param {Function} getMongoClient - Função para obter cliente MongoDB
- * @returns {express.Router} Router configurado
- */
+
 
 import express from 'express';
 import { getSummary } from '../controllers/summaryController.js';

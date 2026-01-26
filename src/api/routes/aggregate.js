@@ -1,26 +1,4 @@
-/**
- * Rotas de agregação
- * Endpoints para análises e agregações de dados
- * 
- * Endpoints:
- * - GET /api/aggregate/count-by - Contagem por campo
- * - GET /api/aggregate/time-series - Série temporal
- * - GET /api/aggregate/by-theme - Agregação por tema
- * - GET /api/aggregate/by-subject - Agregação por assunto
- * - GET /api/aggregate/by-server - Agregação por servidor
- * - GET /api/aggregate/by-month - Agregação por mês
- * - GET /api/aggregate/by-day - Agregação por dia
- * - GET /api/aggregate/heatmap - Dados para heatmap (mês x dimensão)
- * - GET /api/aggregate/filtered - Agregação com filtros customizados
- * - GET /api/aggregate/sankey-flow - Dados para diagrama Sankey
- * - GET /api/aggregate/count-by-status-mes - Status por mês
- * - GET /api/aggregate/count-by-orgao-mes - Órgão por mês
- * - GET /api/aggregate/by-district - Agregação por distrito
- * 
- * @param {*} prisma - Parâmetro mantido para compatibilidade (não usado - sistema migrado para Mongoose)
- * @param {Function} getMongoClient - Função para obter cliente MongoDB
- * @returns {express.Router} Router configurado
- */
+
 
 import express from 'express';
 import * as aggregateController from '../controllers/aggregateController.js';

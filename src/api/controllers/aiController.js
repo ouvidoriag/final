@@ -2,10 +2,6 @@
  * Controller de IA
  * /api/ai/insights
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import { withCache } from '../../utils/formatting/responseHelper.js';
 import { getMes } from '../../utils/formatting/dateUtils.js';

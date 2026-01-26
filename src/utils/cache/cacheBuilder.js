@@ -1,10 +1,6 @@
 /**
  * Sistema de construção e atualização do cache universal
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import { logger } from '../logger.js';
 

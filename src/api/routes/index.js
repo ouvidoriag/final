@@ -1,21 +1,4 @@
-/**
- * Rotas principais da API
- * Organiza todas as rotas em módulos especializados
- * 
- * Estrutura:
- * - /api/aggregate/* - Agregações e análises de dados
- * - /api/stats/* - Estatísticas e métricas
- * - /api/cache/* - Gerenciamento de cache
- * - /api/chat/* - Sistema de chat
- * - /api/ai/* - Inteligência artificial e insights
- * - /api/* - Dados gerais (summary, records, etc.)
- * - /api/secretarias, /api/distritos, etc. - Dados geográficos
- * - /api/colab/* - Integração com API do Colab
- * 
- * @param {*} prisma - Parâmetro mantido para compatibilidade (não usado - sistema migrado para Mongoose)
- * @param {Function} getMongoClient - Função para obter cliente MongoDB nativo
- * @returns {express.Router} Router configurado com todas as rotas
- */
+
 
 import express from 'express';
 import { requireRole } from '../middleware/authMiddleware.js';
@@ -66,26 +49,26 @@ export default function apiRoutes(prisma, getMongoClient) {
   };
 
   // Rotas de agregação - Análises e agregações de dados
-  // REFATORAÇÃO: Prisma → Mongoose (prisma não usado mais)
+  
   router.use('/aggregate', aggregateRoutes(null, getMongoClient));
 
   // Rotas de estatísticas - Métricas e análises estatísticas
-  // REFATORAÇÃO: Prisma → Mongoose (prisma não usado mais)
+  
   router.use('/stats', statsRoutes(null, getMongoClient));
 
   // Rotas de cache - Gerenciamento de cache híbrido (Mongoose)
   router.use('/cache', cacheRoutes());
 
   // Rotas de chat - Sistema de mensagens e chat
-  // REFATORAÇÃO: Prisma → Mongoose (prisma não usado mais)
+  
   router.use('/chat', chatRoutes(null));
 
   // Rotas de IA - Inteligência artificial e insights
-  // REFATORAÇÃO: Prisma → Mongoose (prisma não usado mais)
+  
   router.use('/ai', aiRoutes(null, getMongoClient));
 
   // Rotas de dados gerais - Endpoints principais (summary, records, etc.)
-  // REFATORAÇÃO: Prisma → Mongoose (prisma não usado mais)
+  
   router.use('/', dataRoutes(null, getMongoClient));
 
   // Rotas geográficas - Dados de secretarias, distritos, bairros, saúde
@@ -108,11 +91,11 @@ export default function apiRoutes(prisma, getMongoClient) {
   router.use('/colab', colabRoutes());
 
   // Rotas de Batch - Requisições em lote
-  // REFATORAÇÃO: Prisma → Mongoose (prisma não usado mais)
+  
   router.use('/batch', batchRoutes(null, getMongoClient));
 
   // Rotas de Métricas - Monitoramento do sistema
-  // REFATORAÇÃO: Prisma → Mongoose (prisma não usado mais)
+  
   router.use('/metrics', metricsRoutes(null));
 
   // Rotas do Painel Central - Dados consolidados de todos os sistemas

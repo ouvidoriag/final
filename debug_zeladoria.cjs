@@ -1,0 +1,25 @@
+const fs = require('fs');
+const path = 'public/scripts/pages/zeladoria/zeladoria-mapa.js';
+try {
+    const content = fs.readFileSync(path, 'utf8');
+    let depth = 0;
+    const lines = content.split('\n');
+    for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        // Ignore single line comments
+        let cleanLine = line.split('//')[0];
+
+        for (let j = 0; j < cleanLine.length; j++) {
+            const char = cleanLine[j];
+            if (char === '{') depth++;
+            else if (char === '}') depth--;
+
+            if (depth < 0) {
+                console.log(`Extra } found at line ${i + 1}, char ${j + 1}`);
+                console.log(`Line content: ${line}`);
+                process.exit(0);
+            }
+        }
+    }
+    console.log('Final depth:', depth);
+} catch (e) { console.error(e); }

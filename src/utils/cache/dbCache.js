@@ -3,10 +3,6 @@
  * Armazena agregações pré-computadas diretamente no MongoDB
  * Muito mais rápido que cache em memória para dados grandes
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import AggregationCache from '../../models/AggregationCache.model.js';
 import { logger } from '../logger.js';

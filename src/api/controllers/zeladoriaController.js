@@ -2,10 +2,6 @@
  * Controllers de Zeladoria
  * /api/zeladoria/*
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import { withCache } from '../../utils/formatting/responseHelper.js';
 import Zeladoria from '../../models/Zeladoria.model.js';
@@ -354,7 +350,6 @@ export async function byCategoriaDepartamento(req, res) {
   });
 }
 
-
 /**
  * GET /api/zeladoria/by-status-departamento
  * Status por Departamento
@@ -662,7 +657,6 @@ export async function map(req, res) {
     }).filter(r => !isNaN(r.latitude) && !isNaN(r.longitude));
   });
 }
-
 
 /**
  * POST /api/zeladoria/filter

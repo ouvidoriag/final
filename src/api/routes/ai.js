@@ -1,14 +1,4 @@
-/**
- * Rotas de IA
- * Endpoints para inteligência artificial e insights
- * 
- * Endpoints:
- * - GET /api/ai/insights - Gerar insights com IA
- * 
- * @param {*} prisma - Parâmetro mantido para compatibilidade (não usado - sistema migrado para Mongoose)
- * @param {Function} getMongoClient - Função para obter cliente MongoDB
- * @returns {express.Router} Router configurado
- */
+
 
 import express from 'express';
 import { getInsights } from '../controllers/aiController.js';

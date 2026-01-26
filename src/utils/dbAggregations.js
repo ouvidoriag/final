@@ -1,15 +1,4 @@
-/**
- * Utilitários para Agregações MongoDB Nativas
- * 
- * Este módulo encapsula chamadas ao MongoDB nativo para agregações pesadas.
- * Use este módulo ao invés de Prisma para queries analíticas e dashboards.
- * 
- * Regra de Ouro:
- * - Prisma → CRUD, validação, tipagem
- * - Mongo Native → Agregações, pipelines, analytics
- * 
- * OTIMIZAÇÃO: Agora usa pipelines modulares e cache inteligente
- */
+
 
 import { buildOverviewPipeline as buildOverviewPipelineModular } from './pipelines/overview.js';
 import { sanitizeFilters } from './filters/validateFilters.js';
@@ -218,15 +207,7 @@ export function formatOverviewData(facetResult = {}) {
 /**
  * Obter dados de overview usando pipeline otimizado com cache inteligente
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- * 
- * @param {Function} getMongoClient - Função para obter cliente MongoDB
- * @param {Object} filters - Filtros a aplicar
- * @param {boolean} useCache - Usar cache inteligente (padrão: true)
- * @returns {Promise<Object>} Dados formatados para dashboard
- */
+ 
 export async function getOverviewData(getMongoClient, filters = {}, useCache = true) {
   // Validar filtros
   let sanitized = {};

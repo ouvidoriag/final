@@ -239,7 +239,8 @@ async function loadTempoMedio(forceRefresh = false) {
     await renderTempoMedioCharts(data);
 
     // Renderizar Ranking
-    renderTempoMedioRanking(data.porOrgao);
+    // CORREÇÃO: Se data for array, passar diretamente. Se for objeto, tentar porOrgao.
+    renderTempoMedioRanking(Array.isArray(data) ? data : data.porOrgao);
 
     // Carregar dados secundários (assíncrono, não bloqueante)
     // Passar o renderId para garantir que não atualize gráficos mortos
@@ -277,57 +278,63 @@ function renderTempoMedioStats(stats) {
   const statMinimo = document.getElementById('statMinimo');
   const statMaximo = document.getElementById('statMaximo');
 
-  // Extrair valores com fallbacks para diferentes formatos de resposta da API
-  const media = stats.media || stats.average || stats.dias || stats.mediaGeral || 0;
-  const mediana = stats.mediana || stats.median || 0;
-  const minimo = stats.minimo || stats.min || 0;
-  const maximo = stats.maximo || stats.max || 0;
+  let media = 0;
+  let mediana = 0;
+  let minimo = 0;
+  let maximo = 0;
+
+  // Lógica para lidar com Array (lista de unidades) ou Objeto (stats pré-calculados)
+  if (Array.isArray(stats)) {
+    // Filtrar apenas itens com valores válidos para evitar distorção
+    const validItems = stats.filter(item => {
+      const val = item.dias || item.average || item.media;
+      return val !== undefined && val !== null && !isNaN(val);
+    }).map(item => Number(item.dias || item.average || item.media));
+
+    if (validItems.length > 0) {
+      // Ordenar para mediana e min/max
+      validItems.sort((a, b) => a - b);
+
+      // Calcular Média
+      const sum = validItems.reduce((acc, curr) => acc + curr, 0);
+      media = sum / validItems.length;
+
+      // Calcular Mediana
+      const mid = Math.floor(validItems.length / 2);
+      if (validItems.length % 2 === 0) {
+        mediana = (validItems[mid - 1] + validItems[mid]) / 2;
+      } else {
+        mediana = validItems[mid];
+      }
+
+      // Calcular Min/Max
+      minimo = validItems[0];
+      maximo = validItems[validItems.length - 1];
+    }
+  } else {
+    // Fallback para objeto pre-calculado
+    media = stats.media || stats.average || stats.dias || stats.mediaGeral || 0;
+    mediana = stats.mediana || stats.median || 0;
+    minimo = stats.minimo || stats.min || 0;
+    maximo = stats.maximo || stats.max || 0;
+  }
 
   if (statMedia) {
     statMedia.textContent = media.toFixed(1);
-    if (window.Logger) {
-      window.Logger.debug('📊 Média atualizada:', media.toFixed(1));
-    }
-  } else {
-    if (window.Logger) {
-      window.Logger.warn('⚠️ Elemento statMedia não encontrado');
-    }
   }
 
   if (statMediana) {
     statMediana.textContent = mediana.toFixed(1);
-  } else {
-    if (window.Logger) {
-      window.Logger.warn('⚠️ Elemento statMediana não encontrado');
-    }
   }
 
   if (statMinimo) {
     statMinimo.textContent = minimo.toFixed(1);
-  } else {
-    if (window.Logger) {
-      window.Logger.warn('⚠️ Elemento statMinimo não encontrado');
-    }
   }
 
   if (statMaximo) {
     statMaximo.textContent = maximo.toFixed(1);
-  } else {
-    if (window.Logger) {
-      window.Logger.warn('⚠️ Elemento statMaximo não encontrado');
-    }
   }
 
-  if (window.Logger) {
-    window.Logger.debug('📊 TODOS os cards atualizados:', {
-      media: media.toFixed(1),
-      mediana: mediana.toFixed(1),
-      minimo: minimo.toFixed(1),
-      maximo: maximo.toFixed(1)
-    });
-  }
-
-  // Confirmar visualmente que os cards foram atualizados
   if (window.Logger) {
     window.Logger.debug('✅ Cards atualizados:', {
       Média: media.toFixed(1),
@@ -888,7 +895,15 @@ function renderTempoMedioRanking(dataOrgao) {
   const listaTempoMedio = document.getElementById('listaTempoMedio');
   if (!listaTempoMedio) return;
 
+  if (window.Logger) {
+    window.Logger.debug('🏆 renderTempoMedioRanking: Iniciando', {
+      isArray: Array.isArray(dataOrgao),
+      length: dataOrgao?.length
+    });
+  }
+
   if (!dataOrgao || !Array.isArray(dataOrgao) || dataOrgao.length === 0) {
+    if (window.Logger) window.Logger.warn('⚠️ renderTempoMedioRanking: Dados inválidos ou vazios');
     listaTempoMedio.innerHTML = '<div class="text-center text-slate-400 py-4">Nenhum dado encontrado</div>';
     return;
   }
@@ -1962,4 +1977,11 @@ function safeChartUpdate(chart, label = 'Gráfico') {
 }
 
 window.loadTempoMedio = loadTempoMedio;
+
+/**
+ * Função Wrapper para adaptar nome antigo/novo
+ */
+function updateTempoMedioKPIs(data) {
+  renderTempoMedioStats(data);
+}
 

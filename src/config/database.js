@@ -1,10 +1,6 @@
 /**
  * Configuração e inicialização do banco de dados
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import mongoose from 'mongoose';
 import { logger } from '../utils/logger.js';

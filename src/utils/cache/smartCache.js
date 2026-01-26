@@ -5,10 +5,6 @@
  * TTL configurável por tipo de endpoint
  * Integração com AggregationCache do banco de dados
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import crypto from 'crypto';
 import AggregationCache from '../../models/AggregationCache.model.js';

@@ -2,10 +2,6 @@
  * Controllers de ESIC (e-SIC)
  * /api/esic/*
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import { withCache } from '../../utils/formatting/responseHelper.js';
 import Esic from '../../models/Esic.model.js';

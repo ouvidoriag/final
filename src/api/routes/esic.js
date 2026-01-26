@@ -1,23 +1,4 @@
-/**
- * Rotas de ESIC (e-SIC)
- * Endpoints para dados de e-SIC
- * 
- * Endpoints:
- * - GET /api/esic/summary - Resumo geral
- * - GET /api/esic/count-by - Contagem por campo
- * - GET /api/esic/by-month - Agregação por mês
- * - GET /api/esic/time-series - Série temporal
- * - GET /api/esic/records - Lista de registros
- * - GET /api/esic/stats - Estatísticas gerais
- * - GET /api/esic/by-status-month - Status por mês
- * - GET /api/esic/by-tipo-responsavel - Tipo de Informação por Responsável
- * - GET /api/esic/by-canal-unidade - Canal por Unidade
- * - GET /api/esic/categorias-por-assunto - Categoriza tipos de informação por assuntos
- * 
- * @param {*} prisma - Parâmetro mantido para compatibilidade (não usado - sistema migrado para Mongoose)
- * @param {Function} getMongoClient - Função para obter cliente MongoDB
- * @returns {express.Router} Router configurado
- */
+
 
 import express from 'express';
 import * as esicController from '../controllers/esicController.js';

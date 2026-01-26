@@ -2,10 +2,6 @@
  * Controller de SLA
  * /api/sla/summary
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import { withCache } from '../../utils/formatting/responseHelper.js';
 import { getDataCriacao, isConcluido, getTempoResolucaoEmDias, addMesFilterMongo } from '../../utils/formatting/dateUtils.js';

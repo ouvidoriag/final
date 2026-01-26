@@ -2,10 +2,6 @@
  * Controller para /api/distinct
  * Valores distintos de um campo
  * 
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
 
 import { safeQuery } from '../../utils/formatting/responseHelper.js';
 import { optimizedDistinct } from '../../utils/queryOptimizer.js';

@@ -1,13 +1,4 @@
-/**
- * Rotas de Métricas
- * 
- * Endpoints:
- * - GET /api/metrics - Obter métricas do sistema
- * - GET /api/metrics/reset - Resetar métricas (apenas desenvolvimento)
- * 
- * @param {*} prisma - Parâmetro mantido para compatibilidade (não usado - sistema migrado para Mongoose)
- * @returns {express.Router} Router configurado
- */
+
 
 import express from 'express';
 import * as metricsController from '../controllers/metricsController.js';

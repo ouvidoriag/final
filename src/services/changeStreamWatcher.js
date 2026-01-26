@@ -40,12 +40,7 @@ const OVERVIEW_FIELDS = [
 
 /**
  * Iniciar watcher de ChangeStream
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- * @param {*} prisma - Parâmetro mantido para compatibilidade (não usado - sistema migrado para Mongoose)
- * @param {Function} getMongoClient - Função para obter cliente MongoDB
- */
+ 
 export async function startChangeStreamWatcher(prisma, getMongoClient) {
   // 🟢 OPÇÃO B (Recomendada): Polling em vez de ChangeStream
   // Padrão: Polling (ChangeStream apenas se ENABLE_CHANGE_STREAM=true)
@@ -185,10 +180,7 @@ const INVALIDATE_DEBOUNCE_MS = 1000;
 
 /**
  * Executar invalidação de cache em lote (debounced)
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
+ 
 async function flushInvalidations(operationType, changedFields) {
   const patterns = Array.from(pendingPatterns);
   pendingPatterns.clear();
@@ -211,10 +203,7 @@ async function flushInvalidations(operationType, changedFields) {
 /**
  * Processar uma mudança do ChangeStream
  * Usa debounce para evitar tempestade de invalidações
- * REFATORAÇÃO: Prisma → Mongoose
- * Data: 03/12/2025
- * CÉREBRO X-3
- */
+ 
 async function handleChange(change) {
   const { operationType, fullDocument, updateDescription } = change;
 
