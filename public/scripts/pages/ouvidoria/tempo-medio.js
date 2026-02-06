@@ -213,16 +213,28 @@ async function loadTempoMedio(forceRefresh = false) {
       url += `?${queryString}`;
     }
 
+
     if (window.Logger) window.Logger.debug(`⏱️ Carregando dados de: ${url}`);
 
     // Carregar dados principais
-    const data = await window.errorHandler?.safeAsync(async () => {
+    let data = await window.errorHandler?.safeAsync(async () => {
       return await dataLoader.load(url, {
         useDataStore: !forceRefresh,
         ttl: 60 * 1000, // 1 minuto
-        fallback: { total: 0, mediaGeral: 0, porOrgao: [], porMes: [] }
       });
     }, 'loadTempoMedio_Data');
+
+    // AUTO-HEALING: Se dados vierem vazios (cache corrompido), tentar recarregar sem cache
+    if ((!data || !data.porOrgao || data.porOrgao.length === 0) && !forceRefresh) {
+      if (window.Logger) window.Logger.warn('⚠️ Dados de Tempo Médio vazios, forçando recarga sem cache...');
+      data = await window.errorHandler?.safeAsync(async () => {
+        return await dataLoader.load(url, {
+          useDataStore: false, // Forçar bypass do cache
+          ttl: 60 * 1000,
+          fallback: { total: 0, mediaGeral: 0, porOrgao: [], porMes: [] }
+        });
+      }, 'loadTempoMedio_Data_Retry');
+    }
 
     // Validação de ciclo de vida antes de renderizar
     if (currentRenderId !== tempoMedioRenderId) {
@@ -260,16 +272,16 @@ async function loadTempoMedio(forceRefresh = false) {
 
 // Função removida - filtro por mês não está mais disponível
 
-function renderTempoMedioStats(stats) {
-  if (!stats) {
+function updateTempoMedioKPIs(data) {
+  if (!data) {
     if (window.Logger) {
-      window.Logger.warn('⚠️ renderTempoMedioStats: stats é null ou undefined');
+      window.Logger.warn('⚠️ updateTempoMedioKPIs: data é null ou undefined');
     }
     return;
   }
 
   if (window.Logger) {
-    window.Logger.debug('📊 renderTempoMedioStats:', stats);
+    window.Logger.debug('📊 updateTempoMedioKPIs - Dados recebidos:', data);
   }
 
   const statMedia = document.getElementById('statMedia');
@@ -277,11 +289,39 @@ function renderTempoMedioStats(stats) {
   const statMinimo = document.getElementById('statMinimo');
   const statMaximo = document.getElementById('statMaximo');
 
-  // Extrair valores com fallbacks para diferentes formatos de resposta da API
-  const media = stats.media || stats.average || stats.dias || stats.mediaGeral || 0;
-  const mediana = stats.mediana || stats.median || 0;
-  const minimo = stats.minimo || stats.min || 0;
-  const maximo = stats.maximo || stats.max || 0;
+  // CORREÇÃO: API retorna array de objetos (um por órgão)
+  // Precisamos calcular estatísticas agregadas
+  let media = 0;
+  let mediana = 0;
+  let minimo = 0;
+  let maximo = 0;
+
+  if (Array.isArray(data) && data.length > 0) {
+    // Extrair todos os valores de tempo médio
+    const valores = data.map(item => item.dias || item.average || item.media || 0).filter(v => v > 0);
+
+    if (valores.length > 0) {
+      // Calcular média
+      media = valores.reduce((sum, v) => sum + v, 0) / valores.length;
+
+      // Calcular mediana
+      const sorted = [...valores].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      mediana = sorted.length % 2 === 0
+        ? (sorted[mid - 1] + sorted[mid]) / 2
+        : sorted[mid];
+
+      // Mínimo e máximo
+      minimo = Math.min(...valores);
+      maximo = Math.max(...valores);
+    }
+  } else if (typeof data === 'object' && !Array.isArray(data)) {
+    // Fallback: se vier como objeto (formato antigo)
+    media = data.media || data.average || data.dias || data.mediaGeral || 0;
+    mediana = data.mediana || data.median || 0;
+    minimo = data.minimo || data.min || 0;
+    maximo = data.maximo || data.max || 0;
+  }
 
   if (statMedia) {
     statMedia.textContent = media.toFixed(1);
@@ -319,7 +359,7 @@ function renderTempoMedioStats(stats) {
   }
 
   if (window.Logger) {
-    window.Logger.debug('📊 TODOS os cards atualizados:', {
+    window.Logger.success('✅ KPIs atualizados:', {
       media: media.toFixed(1),
       mediana: mediana.toFixed(1),
       minimo: minimo.toFixed(1),

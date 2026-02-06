@@ -8,7 +8,7 @@
  */
 
 import { withCache } from '../../utils/formatting/responseHelper.js';
-import { getDataCriacao } from '../../utils/formatting/dateUtils.js';
+import { getDataCriacao, getStatusCategory } from '../../utils/formatting/dateUtils.js';
 import Record from '../../models/Record.model.js';
 import { logger } from '../../utils/logger.js';
 

@@ -47,6 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
       --bg: #0b1020;
@@ -1216,6 +1217,29 @@
     body.light-mode div:not(.glass) {
       color: inherit;
     }
+
+    /* Animações e Estilos para Avatar da Cora */
+    @keyframes float {
+      0% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(1deg);
+      }
+
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+    }
+
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .cora-glow {
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.3), inset 0 0 20px rgba(168, 85, 247, 0.2);
+    }
   </style>
   <script>
     // Sistema de alternância de tema (modo claro/escuro)
@@ -1411,20 +1435,20 @@
           <button id="btnSectionCentral" data-section="central"
             class="flex-1 min-w-[100px] px-2 py-2 rounded-md text-xs font-medium transition-all section-selector"
             title="Painel Central - Gestão Integrada">
-            🏙️ Central
+            <i data-lucide="layout-dashboard" class="inline-block w-3 h-3 mr-1"></i> Central
           </button>
           <button id="btnSectionOuvidoria" data-section="ouvidoria"
             class="flex-1 min-w-[100px] px-2 py-2 rounded-md text-xs font-medium transition-all section-selector active">
-            📋 Ouvidoria
+            <i data-lucide="clipboard-list" class="inline-block w-3 h-3 mr-1"></i> Ouvidoria
           </button>
           <button id="btnSectionZeladoria" data-section="zeladoria"
             class="flex-1 min-w-[100px] px-2 py-2 rounded-md text-xs font-medium transition-all section-selector">
-            🏗️ Zeladoria
+            <i data-lucide="construction" class="inline-block w-3 h-3 mr-1"></i> Zeladoria
           </button>
           <button id="btnSectionEsic" data-section="esic"
             class="flex-1 min-w-[100px] px-2 py-2 rounded-md text-xs font-medium transition-all section-selector"
             onclick="if(typeof window.switchSection === 'function'){window.switchSection('esic');}else{console.error('switchSection não disponível');}">
-            📋 E-SIC
+            <i data-lucide="info" class="inline-block w-3 h-3 mr-1"></i> E-SIC
           </button>
         </div>
       </div>
@@ -1432,98 +1456,165 @@
       <nav id="sideMenuCentral" class="space-y-3 text-sm" style="display: none;">
         <div class="space-y-1">
           <div data-page="central-dashboard"
-            class="active px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">🏠 Home</div>
+            class="active px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="home" class="w-4 h-4"></i> Home
+          </div>
           <div data-page="central-dashboard"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📊 Visão Geral</div>
-          <div data-page="cora-chat" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">💬
-            Cora - Chat</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Visão Geral
+          </div>
+          <div data-page="cora-chat"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="message-square" class="w-4 h-4"></i> Cora - Chat
+          </div>
         </div>
 
         <div class="space-y-1 pt-2 border-t border-white/10">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">📚 Instruções</div>
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2 flex items-center gap-2">
+            <i data-lucide="book-open" class="w-3 h-3"></i> Instruções
+          </div>
           <div data-page="central-zeladoria"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">🧹 Zeladoria</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="brush" class="w-4 h-4"></i> Zeladoria
+          </div>
           <div data-page="central-ouvidoria"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📣 Ouvidoria</div>
-          <div data-page="central-esic" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">
-            📋 E-SIC</div>
-          <div data-page="central-cora" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">
-            🛰️ CORA</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="megaphone" class="w-4 h-4"></i> Ouvidoria
+          </div>
+          <div data-page="central-esic"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="info" class="w-4 h-4"></i> E-SIC
+          </div>
+          <div data-page="central-cora"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="bot" class="w-4 h-4"></i> CORA
+          </div>
         </div>
 
         <div class="space-y-1 pt-2 border-t border-white/10">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">⚙️ Administração</div>
-          <div data-page="configuracoes" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">
-            ⚙️ Configurações</div>
-          <div data-page="admin-users" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors"
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2 flex items-center gap-2">
+            <i data-lucide="settings-2" class="w-3 h-3"></i> Administração
+          </div>
+          <div data-page="configuracoes"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="settings" class="w-4 h-4"></i> Configurações
+          </div>
+          <div data-page="admin-users"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2"
             data-role="admin">
-            👥 Usuários</div>
+            <i data-lucide="users" class="w-4 h-4"></i> Usuários
+          </div>
 
         </div>
       </nav>
 
       <nav id="sideMenuOuvidoria" class="space-y-3 text-sm">
         <div class="space-y-1">
-          <div data-page="home" class="active px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">🏠
-            Home</div>
-          <div data-page="main" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📊 Visão
-            Geral</div>
-          <div data-page="cora-chat" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">💬
-            Cora - Chat</div>
+          <div data-page="home"
+            class="active px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="home" class="w-4 h-4"></i> Home
+          </div>
+          <div data-page="main"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Visão Geral
+          </div>
+          <div data-page="cora-chat"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="message-square" class="w-4 h-4"></i> Cora - Chat
+          </div>
 
         </div>
 
         <div class="space-y-1 pt-2 border-t border-white/10">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">🔍 FILTROS</div>
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2 flex items-center gap-2">
+            <i data-lucide="filter" class="w-3 h-3"></i> FILTROS
+          </div>
           <div data-page="filtros-avancados"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">🔍 Filtros Avançados</div>
-        </div>
-
-        <div class="space-y-1 pt-2 border-t border-white/10">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">📊 Análises Principais
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="search" class="w-4 h-4"></i> Filtros Avançados
           </div>
-          <div data-page="orgao-mes" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">🏢
-            Por Órgão e Mês</div>
-          <div data-page="tempo-medio" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">⏱️
-            Tempo Médio</div>
-          <div data-page="vencimento" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">⏰
-            Vencimento</div>
-          <div data-page="notificacoes" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">
-            📧 Notificações de Email</div>
-          <div data-page="tema" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📑 Por
-            Tema</div>
-          <div data-page="assunto" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📝 Por
-            Assunto</div>
-          <div data-page="cadastrante" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">👤
-            Por Cadastrante</div>
-          <div data-page="reclamacoes" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">🚨
-            Reclamações e Denúncias</div>
-          <div data-page="projecao-2026" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">
-            📈 Projeção 2026</div>
         </div>
 
         <div class="space-y-1 pt-2 border-t border-white/10">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">📈 Relatórios por
-            Dimensão</div>
-          <div data-page="tipo" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📋 Tipos
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2 flex items-center gap-2">
+            <i data-lucide="bar-chart" class="w-3 h-3"></i> Análises Principais
           </div>
-          <div data-page="status" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📊
-            Status</div>
-          <div data-page="responsavel" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">👥
-            Responsáveis</div>
-          <div data-page="canal" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📡
-            Canais</div>
-          <div data-page="prioridade" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">⚡
-            Prioridades</div>
-          <div data-page="bairro" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📍
-            Bairro</div>
+          <div data-page="orgao-mes"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="building" class="w-4 h-4"></i> Por Órgão e Mês
+          </div>
+          <div data-page="tempo-medio"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="clock" class="w-4 h-4"></i> Tempo Médio
+          </div>
+          <div data-page="vencimento"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="timer" class="w-4 h-4"></i> Vencimento
+          </div>
+          <div data-page="notificacoes"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="mail" class="w-4 h-4"></i> Notificações de Email
+          </div>
+          <div data-page="tema"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="file-text" class="w-4 h-4"></i> Por Tema
+          </div>
+          <div data-page="assunto"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="clipboard-edit" class="w-4 h-4"></i> Por Assunto
+          </div>
+          <div data-page="cadastrante"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="user" class="w-4 h-4"></i> Por Cadastrante
+          </div>
+          <div data-page="reclamacoes"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="alert-octagon" class="w-4 h-4"></i> Reclamações e Denúncias
+          </div>
+          <div data-page="projecao-2026"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="trending-up" class="w-4 h-4"></i> Projeção 2026
+          </div>
         </div>
 
         <div class="space-y-1 pt-2 border-t border-white/10">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">🏥 Unidades de Saúde
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2 flex items-center gap-2">
+            <i data-lucide="layers" class="w-3 h-3"></i> Relatórios por Dimensão
+          </div>
+          <div data-page="tipo"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="list" class="w-4 h-4"></i> Tipos
+          </div>
+          <div data-page="status"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="activity" class="w-4 h-4"></i> Status
+          </div>
+          <div data-page="responsavel"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="users" class="w-4 h-4"></i> Responsáveis
+          </div>
+          <div data-page="canal"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="radio" class="w-4 h-4"></i> Canais
+          </div>
+          <div data-page="prioridade"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="zap" class="w-4 h-4"></i> Prioridades
+          </div>
+          <div data-page="bairro"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4"></i> Bairro
+          </div>
+        </div>
+
+        <div class="space-y-1 pt-2 border-t border-white/10">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2 flex items-center gap-2">
+            <i data-lucide="hospital" class="w-3 h-3"></i> Unidades de Saúde
           </div>
           <div data-page="unidades-saude"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">🏥 Unidades de Saúde</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="hospital-circle" class="w-4 h-4"></i> Unidades de Saúde
+          </div>
         </div>
 
 
@@ -1532,59 +1623,102 @@
       <nav id="sideMenuZeladoria" class="space-y-3 text-sm" style="display: none;">
         <div class="space-y-1">
           <div data-page="zeladoria-home"
-            class="active px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">🏠 Home</div>
+            class="active px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="home" class="w-4 h-4"></i> Home
+          </div>
           <div data-page="zeladoria-overview"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📊 Visão Geral</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Visão Geral
+          </div>
           <div data-page="zeladoria-cora-chat"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">💬 Cora - Chat</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="message-square" class="w-4 h-4"></i> Cora - Chat
+          </div>
 
         </div>
 
         <div class="space-y-1 pt-2 border-t border-white/10">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">🔍 FILTROS</div>
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2 flex items-center gap-2">
+            <i data-lucide="filter" class="w-3 h-3"></i> FILTROS
+          </div>
           <div data-page="zeladoria-filtros"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">🔍 Filtros Avançados</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="search" class="w-4 h-4"></i> Filtros Avançados
+          </div>
         </div>
 
         <div class="space-y-1 pt-2 border-t border-white/10">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">🏗️ Colab</div>
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2 flex items-center gap-2">
+            <i data-lucide="construction" class="w-3 h-3"></i> Colab
+          </div>
           <div data-page="zeladoria-colab-demandas"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📋 Demandas</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="clipboard-list" class="w-4 h-4"></i> Demandas
+          </div>
           <div data-page="zeladoria-colab-criar"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">➕ Criar Demanda</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> Criar Demanda
+          </div>
           <div data-page="zeladoria-colab-categorias"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">🏷️ Categorias</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="tag" class="w-4 h-4"></i> Categorias
+          </div>
         </div>
 
         <div class="space-y-1 pt-2 border-t border-white/10">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">📊 Análises Principais
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2 flex items-center gap-2">
+            <i data-lucide="bar-chart" class="w-3 h-3"></i> Análises Principais
           </div>
           <div data-page="zeladoria-status"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📊 Por Status</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="activity" class="w-4 h-4"></i> Por Status
+          </div>
           <div data-page="zeladoria-categoria"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📂 Por Categoria</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="folder" class="w-4 h-4"></i> Por Categoria
+          </div>
           <div data-page="zeladoria-departamento"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">🏢 Por Departamento</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="building" class="w-4 h-4"></i> Por Departamento
+          </div>
           <div data-page="zeladoria-bairro"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📍 Por Bairro</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4"></i> Por Bairro
+          </div>
           <div data-page="zeladoria-responsavel"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">👥 Por Responsável</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="users" class="w-4 h-4"></i> Por Responsável
+          </div>
           <div data-page="zeladoria-canal"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📡 Por Canal</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="radio" class="w-4 h-4"></i> Por Canal
+          </div>
           <div data-page="zeladoria-tempo"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">⏱️ Tempo de Resolução</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="clock" class="w-4 h-4"></i> Tempo de Resolução
+          </div>
         </div>
 
         <div class="space-y-1 pt-2 border-t border-white/10">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">📈 Relatórios</div>
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2 flex items-center gap-2">
+            <i data-lucide="file-text" class="w-3 h-3"></i> Relatórios
+          </div>
           <div data-page="zeladoria-mensal"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">📅 Análise Mensal</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="calendar" class="w-4 h-4"></i> Análise Mensal
+          </div>
           <div data-page="zeladoria-geografica"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">🗺️ Análise Geográfica</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="map" class="w-4 h-4"></i> Análise Geográfica
+          </div>
           <div data-page="zeladoria-mapa"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">🗺️ Mapa Interativo</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4"></i> Mapa Interativo
+          </div>
           <div data-page="zeladoria-colab-mapa"
-            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">🗺️ Mapa Colab</div>
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="satellite" class="w-4 h-4"></i> Mapa Colab
+          </div>
         </div>
 
       </nav>
@@ -1592,11 +1726,17 @@
       <nav id="sideMenuEsic" class="space-y-3 text-sm" style="display: none;">
         <div class="space-y-1">
           <div data-page="esic-home"
-            class="active px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">🏠 Home</div>
-          <div data-page="esic-overview" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">
-            📊 Visão Geral</div>
-          <div data-page="cora-chat" class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">💬
-            Cora - Chat</div>
+            class="active px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="home" class="w-4 h-4"></i> Home
+          </div>
+          <div data-page="esic-overview"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Visão Geral
+          </div>
+          <div data-page="cora-chat"
+            class="px-3 py-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors flex items-center gap-2">
+            <i data-lucide="message-square" class="w-4 h-4"></i> Cora - Chat
+          </div>
 
         </div>
 
@@ -1665,7 +1805,9 @@
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
             <div>
-              <h1 class="neon text-3xl font-bold mb-2">🏙️ Painel Central</h1>
+              <h1 class="neon text-3xl font-bold mb-2 flex items-center gap-3">
+                <i data-lucide="layout-dashboard" class="w-8 h-8"></i> Painel Central
+              </h1>
               <p class="text-slate-400">Gestão Integrada Municipal - Visão Unificada</p>
             </div>
             <div class="text-xs text-slate-500">
@@ -1676,25 +1818,35 @@
 
         <!-- KPIs Consolidados -->
         <section class="mb-6">
-          <h2 class="text-xl font-semibold text-cyan-300 mb-4">📊 KPIs Consolidados</h2>
+          <h2 class="text-xl font-semibold text-cyan-300 mb-4 flex items-center gap-2">
+            <i data-lucide="activity" class="w-5 h-5"></i> KPIs Consolidados
+          </h2>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="glass rounded-xl p-5 border border-cyan-500/20">
-              <div class="text-xs text-slate-400 mb-1">🧹 Zeladoria</div>
+              <div class="text-xs text-slate-400 mb-1 flex items-center gap-1">
+                <i data-lucide="brush" class="w-3 h-3"></i> Zeladoria
+              </div>
               <div id="kpiZeladoria" class="text-2xl font-bold text-cyan-300">—</div>
               <div class="text-xs text-slate-500 mt-1">Total de Demandas</div>
             </div>
             <div class="glass rounded-xl p-5 border border-violet-500/20">
-              <div class="text-xs text-slate-400 mb-1">📣 Ouvidoria</div>
+              <div class="text-xs text-slate-400 mb-1 flex items-center gap-1">
+                <i data-lucide="megaphone" class="w-3 h-3"></i> Ouvidoria
+              </div>
               <div id="kpiOuvidoria" class="text-2xl font-bold text-violet-300">—</div>
               <div class="text-xs text-slate-500 mt-1">Total de Manifestações</div>
             </div>
             <div class="glass rounded-xl p-5 border border-emerald-500/20">
-              <div class="text-xs text-slate-400 mb-1">📋 E-SIC</div>
+              <div class="text-xs text-slate-400 mb-1 flex items-center gap-1">
+                <i data-lucide="clipboard-list" class="w-3 h-3"></i> E-SIC
+              </div>
               <div id="kpiEsic" class="text-2xl font-bold text-emerald-300">—</div>
               <div class="text-xs text-slate-500 mt-1">Total de Solicitações</div>
             </div>
             <div class="glass rounded-xl p-5 border border-amber-500/20">
-              <div class="text-xs text-slate-400 mb-1">🛰️ CORA</div>
+              <div class="text-xs text-slate-400 mb-1 flex items-center gap-1">
+                <i data-lucide="bot" class="w-3 h-3"></i> CORA
+              </div>
               <div id="kpiCora" class="text-2xl font-bold text-amber-300">—</div>
               <div class="text-xs text-slate-500 mt-1">Ocorrências Ativas</div>
             </div>
@@ -1721,7 +1873,9 @@
 
         <!-- Gráficos Comparativos -->
         <section class="mb-6">
-          <h2 class="text-xl font-semibold text-cyan-300 mb-4">📈 Gráficos Comparativos</h2>
+          <h2 class="text-xl font-semibold text-cyan-300 mb-4 flex items-center gap-2">
+            <i data-lucide="line-chart" class="w-5 h-5"></i> Gráficos Comparativos
+          </h2>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="glass rounded-2xl p-5">
               <h3 class="font-semibold text-cyan-300 mb-3">Volume por Sistema</h3>
@@ -1740,7 +1894,9 @@
 
         <!-- Alertas e Indicadores Críticos -->
         <section class="mb-6">
-          <h2 class="text-xl font-semibold text-rose-300 mb-4">🚨 Alertas e Indicadores Críticos</h2>
+          <h2 class="text-xl font-semibold text-rose-300 mb-4 flex items-center gap-2">
+            <i data-lucide="alert-triangle" class="w-5 h-5"></i> Alertas e Indicadores Críticos
+          </h2>
           <div id="centralAlerts" class="space-y-3">
             <div class="text-center text-slate-400 py-4">Carregando alertas...</div>
           </div>
@@ -1748,7 +1904,9 @@
 
         <!-- Timeline de Eventos -->
         <section class="mb-6">
-          <h2 class="text-xl font-semibold text-amber-300 mb-4">📅 Timeline de Eventos</h2>
+          <h2 class="text-xl font-semibold text-amber-300 mb-4 flex items-center gap-2">
+            <i data-lucide="history" class="w-5 h-5"></i> Timeline de Eventos
+          </h2>
           <div id="centralTimeline" class="space-y-3">
             <div class="text-center text-slate-400 py-4">Carregando timeline...</div>
           </div>
@@ -1760,14 +1918,15 @@
           <div class="mb-8">
             <div class="inline-block relative">
               <div
-                class="w-32 h-32 md:w-40 md:h-40 mx-auto rounded-full bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 flex items-center justify-center text-6xl md:text-7xl">
-                🤖
+                class="w-32 h-32 md:w-48 md:h-48 mx-auto rounded-full p-1 bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 flex items-center justify-center shadow-[0_0_50px_rgba(168,85,247,0.4)] animate-float">
+                <img src="/cora-avatar.png" alt="Cora Avatar"
+                  class="w-full h-full object-cover rounded-full border-4 border-slate-900/50" />
               </div>
             </div>
           </div>
 
           <h1 class="text-4xl md:text-6xl font-extrabold mb-4 neon">
-            Olá, Gestor Municipal! 👋
+            Olá, Gestor Municipal!
           </h1>
           <h2 class="text-2xl md:text-4xl font-bold text-cyan-300 mb-8">
             Eu sou a <span class="text-purple-400">Cora</span>
@@ -1779,7 +1938,9 @@
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <div class="glass rounded-xl p-6 hover:scale-105 transition-transform duration-100">
-              <div class="text-4xl mb-4">💬</div>
+              <div class="text-4xl mb-4 text-cyan-400">
+                <i data-lucide="message-square" class="w-12 h-12 mx-auto"></i>
+              </div>
               <h3 class="text-xl font-bold text-cyan-300 mb-2">Chat Inteligente</h3>
               <p class="text-sm text-slate-400">
                 Faça perguntas em linguagem natural e receba respostas precisas baseadas em dados reais
@@ -1787,7 +1948,9 @@
             </div>
 
             <div class="glass rounded-xl p-6 hover:scale-105 transition-transform duration-100">
-              <div class="text-4xl mb-4">📊</div>
+              <div class="text-4xl mb-4 text-purple-400">
+                <i data-lucide="bar-chart-3" class="w-12 h-12 mx-auto"></i>
+              </div>
               <h3 class="text-xl font-bold text-purple-300 mb-2">Análises em Tempo Real</h3>
               <p class="text-sm text-slate-400">
                 Acesso direto ao banco de dados para fornecer informações atualizadas e precisas
@@ -1795,7 +1958,9 @@
             </div>
 
             <div class="glass rounded-xl p-6 hover:scale-105 transition-transform duration-100">
-              <div class="text-4xl mb-4">🧠</div>
+              <div class="text-4xl mb-4 text-pink-400">
+                <i data-lucide="brain" class="w-12 h-12 mx-auto"></i>
+              </div>
               <h3 class="text-xl font-bold text-pink-300 mb-2">Processamento Inteligente</h3>
               <p class="text-sm text-slate-400">
                 Análise avançada de dados com capacidade de cálculos matemáticos e análises estatísticas
@@ -1805,8 +1970,8 @@
 
           <div class="mt-8">
             <a href="/chat"
-              class="inline-block px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-xl font-bold text-lg hover:scale-105 transition-transform duration-100 glow-ring">
-              🚀 Começar a Conversar com a Cora
+              class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-xl font-bold text-lg hover:scale-105 transition-transform duration-100 glow-ring text-white">
+              <i data-lucide="rocket" class="w-6 h-6"></i> Começar a Conversar com a Cora
             </a>
           </div>
         </div>
@@ -1827,8 +1992,9 @@
         <div class="mb-6 glass rounded-2xl p-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label for="filtroMesOverview" class="block text-sm font-medium text-slate-300 mb-2">
-                📅 Filtrar por mês:
+              <label for="filtroMesOverview"
+                class="block text-sm font-medium text-slate-300 mb-2 flex items-center gap-2">
+                <i data-lucide="calendar" class="w-4 h-4"></i> Filtrar por mês:
               </label>
               <select id="filtroMesOverview"
                 class="w-full px-4 py-3 bg-slate-800/50 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all">
@@ -1836,14 +2002,16 @@
               </select>
             </div>
             <div>
-              <label for="filtroStatusOverview" class="block text-sm font-medium text-slate-300 mb-2">
-                📊 Filtrar por status:
+              <label for="filtroStatusOverview"
+                class="block text-sm font-medium text-slate-300 mb-2 flex items-center gap-2">
+                <i data-lucide="activity" class="w-4 h-4"></i> Filtrar por status:
               </label>
               <select id="filtroStatusOverview"
                 class="w-full px-4 py-3 bg-slate-800/50 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all">
                 <option value="">Todos</option>
-                <option value="concluido">Concluído</option>
-                <option value="em-andamento">Em Andamento</option>
+                <option value="em-aberto">Em Aberto</option>
+                <option value="concluidas">Concluídas</option>
+                <option value="indeferidas">Indeferidas</option>
               </select>
             </div>
           </div>
@@ -1855,42 +2023,87 @@
         <section class="mb-6">
           <div class="flex items-center gap-2 mb-4">
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
-            <h2 class="text-sm font-semibold text-cyan-400 uppercase tracking-wider px-3">📊 Resumo Executivo</h2>
+            <h2 class="text-sm font-semibold text-cyan-400 uppercase tracking-wider px-3 flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Resumo Executivo
+            </h2>
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
           </div>
-          <div class="grid grid-cols-12 gap-6">
-            <div class="col-span-12 md:col-span-4 glass rounded-2xl p-5">
-              <div class="flex items-center justify-between mb-2">
-                <div class="text-slate-400 text-sm font-medium">Total de Manifestações</div>
-                <div class="text-2xl">📈</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1: Total de Manifestações -->
+            <div
+              class="glass rounded-2xl p-5 border-l-4 border-cyan-500 relative overflow-hidden group hover:bg-white/5 transition-all duration-300">
+              <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                <i data-lucide="bar-chart-2" class="w-16 h-16 text-cyan-400"></i>
               </div>
-              <div class="flex items-end gap-3 mt-2">
-                <div id="kpiTotal" class="text-3xl font-extrabold text-cyan-300">—</div>
-                <div id="kpiTotalDelta" class="text-xs text-slate-400 mb-1">—</div>
+              <div class="flex flex-col relative z-10">
+                <div class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Total de Manifestações</div>
+                <div class="flex items-baseline gap-2 mb-2">
+                  <div id="kpiTotal" class="text-3xl font-bold text-cyan-300 neon">—</div>
+                  <div
+                    class="text-xs text-cyan-400 font-medium bg-cyan-500/10 px-1.5 py-0.5 rounded flex items-center gap-1">
+                    <i data-lucide="trending-up" class="w-3 h-3"></i> Total
+                  </div>
+                </div>
+                <div class="h-12 mt-2">
+                  <canvas id="sparkTotal"></canvas>
+                </div>
               </div>
-              <canvas id="sparkTotal" height="32" class="mt-3"></canvas>
             </div>
-            <div class="col-span-12 md:col-span-4 glass rounded-2xl p-5">
-              <div class="flex items-center justify-between mb-2">
-                <div class="text-slate-400 text-sm font-medium">Últimos 7 dias</div>
-                <div class="text-2xl">📅</div>
+
+            <!-- Card 2: Últimos 30 Dias -->
+            <div
+              class="glass rounded-2xl p-5 border-l-4 border-violet-500 relative overflow-hidden group hover:bg-white/5 transition-all duration-300">
+              <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                <i data-lucide="calendar" class="w-16 h-16 text-violet-400"></i>
               </div>
-              <div class="flex items-end gap-3 mt-2">
-                <div id="kpi7" class="text-3xl font-extrabold text-violet-300">—</div>
-                <div id="kpi7Delta" class="text-xs text-slate-400 mb-1">—</div>
+              <div class="flex flex-col relative z-10">
+                <div class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Últimos 30 Dias</div>
+                <div class="flex items-baseline gap-2 mb-2">
+                  <div id="kpi30" class="text-3xl font-bold text-violet-300 neon">—</div>
+                  <div id="kpi30Delta" class="text-xs text-slate-400"></div>
+                </div>
+                <div class="h-12 mt-2">
+                  <canvas id="spark30"></canvas>
+                </div>
               </div>
-              <canvas id="spark7" height="32" class="mt-3"></canvas>
             </div>
-            <div class="col-span-12 md:col-span-4 glass rounded-2xl p-5">
-              <div class="flex items-center justify-between mb-2">
-                <div class="text-slate-400 text-sm font-medium">Últimos 30 dias</div>
-                <div class="text-2xl">📊</div>
+
+            <!-- Card 3: Últimos 7 Dias -->
+            <div
+              class="glass rounded-2xl p-5 border-l-4 border-amber-500 relative overflow-hidden group hover:bg-white/5 transition-all duration-300">
+              <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                <i data-lucide="clock" class="w-16 h-16 text-amber-400"></i>
               </div>
-              <div class="flex items-end gap-3 mt-2">
-                <div id="kpi30" class="text-3xl font-extrabold text-emerald-300">—</div>
-                <div id="kpi30Delta" class="text-xs text-slate-400 mb-1">—</div>
+              <div class="flex flex-col relative z-10">
+                <div class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Últimos 7 Dias</div>
+                <div class="flex items-baseline gap-2 mb-2">
+                  <div id="kpi7" class="text-3xl font-bold text-amber-300 neon">—</div>
+                  <div id="kpi7Delta" class="text-xs text-slate-400"></div>
+                </div>
+                <div class="h-12 mt-2">
+                  <canvas id="spark7"></canvas>
+                </div>
               </div>
-              <canvas id="spark30" height="32" class="mt-3"></canvas>
+            </div>
+
+            <!-- Card 4: Concluídos -->
+            <div
+              class="glass rounded-2xl p-5 border-l-4 border-emerald-500 relative overflow-hidden group hover:bg-white/5 transition-all duration-300">
+              <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                <i data-lucide="check-circle" class="w-16 h-16 text-emerald-400"></i>
+              </div>
+              <div class="flex flex-col relative z-10">
+                <div class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Concluídos</div>
+                <div class="flex items-baseline gap-2 mb-2">
+                  <div id="kpiConcluidos" class="text-3xl font-bold text-emerald-300 neon">—%</div>
+                  <div class="text-xs text-emerald-400 font-medium bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                    Taxa
+                  </div>
+                </div>
+                <div class="h-12 mt-2">
+                  <canvas id="sparkConcluidos"></canvas>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -1901,13 +2114,16 @@
         <section class="mb-6">
           <div class="flex items-center gap-2 mb-4">
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-pink-500/50 to-transparent"></div>
-            <h2 class="text-sm font-semibold text-pink-400 uppercase tracking-wider px-3">📊 Distribuições e Categorias
+            <h2 class="text-sm font-semibold text-pink-400 uppercase tracking-wider px-3 flex items-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4"></i> Distribuições e Categorias
             </h2>
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-pink-500/50 to-transparent"></div>
           </div>
           <div class="grid grid-cols-12 gap-6">
             <div class="col-span-12 lg:col-span-4 glass rounded-2xl p-5">
-              <h3 class="font-semibold text-pink-300 mb-3">📝 Tipos de Manifestação</h3>
+              <h3 class="font-semibold text-pink-300 mb-3 flex items-center gap-2">
+                <i data-lucide="file-text" class="w-5 h-5"></i> Tipos de Manifestação
+              </h3>
               <div class="text-xs text-slate-400 mb-3">Distribuição por tipo</div>
               <div class="rounded-xl overflow-hidden bg-slate-900/30 p-3 mb-3">
                 <canvas id="chartTiposManifestacao"></canvas>
@@ -1918,7 +2134,9 @@
               </div>
             </div>
             <div class="col-span-12 lg:col-span-4 glass rounded-2xl p-5">
-              <h3 class="font-semibold text-amber-300 mb-3">📞 Canais de Atendimento</h3>
+              <h3 class="font-semibold text-amber-300 mb-3 flex items-center gap-2">
+                <i data-lucide="phone" class="w-5 h-5"></i> Canais de Atendimento
+              </h3>
               <div class="text-xs text-slate-400 mb-3">Distribuição por canal</div>
               <div class="rounded-xl overflow-hidden bg-slate-900/30 p-3 mb-3">
                 <canvas id="chartCanais"></canvas>
@@ -1929,7 +2147,9 @@
               </div>
             </div>
             <div class="col-span-12 lg:col-span-4 glass rounded-2xl p-5">
-              <h3 class="font-semibold text-red-300 mb-3">⚡ Prioridades</h3>
+              <h3 class="font-semibold text-red-300 mb-3 flex items-center gap-2">
+                <i data-lucide="zap" class="w-5 h-5"></i> Prioridades
+              </h3>
               <div class="text-xs text-slate-400 mb-3">Distribuição por nível de prioridade</div>
               <div class="rounded-xl overflow-hidden bg-slate-900/30 p-3 mb-3">
                 <canvas id="chartPrioridades"></canvas>
@@ -1948,27 +2168,34 @@
         <section class="mb-6">
           <div class="flex items-center gap-2 mb-4">
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"></div>
-            <h2 class="text-sm font-semibold text-purple-400 uppercase tracking-wider px-3">🏆 Rankings e Top Performers
+            <h2 class="text-sm font-semibold text-purple-400 uppercase tracking-wider px-3 flex items-center gap-2">
+              <i data-lucide="award" class="w-4 h-4"></i> Rankings e Top Performers
             </h2>
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"></div>
           </div>
           <div class="grid grid-cols-12 gap-6">
             <div class="col-span-12 lg:col-span-4 glass rounded-2xl p-5">
-              <h3 class="font-semibold text-cyan-300 mb-3">🏛️ Top Órgãos</h3>
+              <h3 class="font-semibold text-cyan-300 mb-3 flex items-center gap-2">
+                <i data-lucide="building" class="w-5 h-5"></i> Top Órgãos
+              </h3>
               <div class="text-xs text-slate-400 mb-3">Top 5 órgãos com mais manifestações</div>
               <div class="rounded-xl overflow-hidden bg-slate-900/30 p-3">
                 <canvas id="chartTopOrgaos"></canvas>
               </div>
             </div>
             <div class="col-span-12 lg:col-span-4 glass rounded-2xl p-5">
-              <h3 class="font-semibold text-emerald-300 mb-3">📑 Top Temas</h3>
+              <h3 class="font-semibold text-emerald-300 mb-3 flex items-center gap-2">
+                <i data-lucide="file-text" class="w-5 h-5"></i> Top Temas
+              </h3>
               <div class="text-xs text-slate-400 mb-3">Top 5 temas mais frequentes</div>
               <div class="rounded-xl overflow-hidden bg-slate-900/30 p-3">
                 <canvas id="chartTopTemas"></canvas>
               </div>
             </div>
             <div class="col-span-12 lg:col-span-4 glass rounded-2xl p-5">
-              <h3 class="font-semibold text-indigo-300 mb-3">📍 Top Unidades de Cadastro</h3>
+              <h3 class="font-semibold text-indigo-300 mb-3 flex items-center gap-2">
+                <i data-lucide="map-pin" class="w-5 h-5"></i> Top Unidades de Cadastro
+              </h3>
               <div class="text-xs text-slate-400 mb-3">Top 5 unidades com mais registros</div>
               <div class="rounded-xl overflow-hidden bg-slate-900/30 p-3">
                 <canvas id="chartUnidadesCadastro"></canvas>
@@ -1983,7 +2210,9 @@
         <section class="mb-6">
           <div class="flex items-center gap-2 mb-4">
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-violet-500/50 to-transparent"></div>
-            <h2 class="text-sm font-semibold text-violet-400 uppercase tracking-wider px-3">🎯 Status e SLA</h2>
+            <h2 class="text-sm font-semibold text-violet-400 uppercase tracking-wider px-3 flex items-center gap-2">
+              <i data-lucide="target" class="w-4 h-4"></i> Status e SLA
+            </h2>
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-violet-500/50 to-transparent"></div>
           </div>
           <div class="grid grid-cols-12 gap-6">
@@ -1998,7 +2227,9 @@
               </div>
             </div>
             <div class="col-span-12 lg:col-span-6 glass rounded-2xl p-5">
-              <h3 class="font-semibold text-teal-300 mb-3">⏱️ Status de SLA</h3>
+              <h3 class="font-semibold text-teal-300 mb-3 flex items-center gap-2">
+                <i data-lucide="clock" class="w-5 h-5"></i> Status de SLA
+              </h3>
               <div class="rounded-xl overflow-hidden bg-slate-900/30 p-3 mb-3">
                 <canvas id="chartSLA"></canvas>
               </div>
@@ -2067,12 +2298,14 @@
         <section class="mb-6">
           <div class="flex items-center gap-2 mb-4">
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
-            <h2 class="text-sm font-semibold text-cyan-400 uppercase tracking-wider px-3">📊 Status Atual</h2>
+            <h2 class="text-sm font-semibold text-cyan-400 uppercase tracking-wider px-3">📊 Funil por Status</h2>
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
           </div>
           <div class="grid grid-cols-12 gap-6">
             <div class="col-span-12 glass rounded-2xl p-5">
-              <h3 class="font-semibold text-cyan-300 text-lg mb-4">📊 Status Atual</h3>
+              <h3 class="font-semibold text-cyan-300 text-lg mb-2">📊 Funil por Status</h3>
+              <div class="text-xs text-slate-400 mb-4">Concluídas • Indeferidas • Em Aberto (por tempo de resolução)
+              </div>
               <div id="statusOverviewCards" class="space-y-3">
                 <div class="text-center text-slate-400 py-4">Carregando...</div>
               </div>
@@ -2226,7 +2459,9 @@
       <section id="page-tempo-medio" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">⏱️ Tempo Médio de Atendimento</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="clock" class="w-6 h-6"></i> Tempo Médio de Atendimento
+            </h2>
             <div class="text-xs text-slate-400">Análise detalhada de tempo de resposta</div>
           </div>
 
@@ -2285,8 +2520,9 @@
             class="col-span-12 lg:col-span-8 glass rounded-2xl p-6 border border-cyan-500/20 shadow-lg shadow-cyan-500/10">
             <div class="flex items-center justify-between mb-4">
               <h3 class="font-bold text-lg text-cyan-400 flex items-center gap-2">
-                <span class="text-2xl">📊</span>
-                Tempo Médio por Órgão/Unidade
+                <i data-lucide="bar-chart-2" class="w-5 h-5"></i> Ranking de Eficiência por Órgão
+              </h3>
+              Tempo Médio por Órgão/Unidade
               </h3>
               <div class="text-xs text-slate-400">Top 10 unidades</div>
             </div>
@@ -2303,19 +2539,19 @@
             class="col-span-12 lg:col-span-4 glass rounded-2xl p-5 border border-violet-500/20 shadow-lg shadow-violet-500/10">
             <div class="flex items-center justify-between mb-4">
               <h3 class="font-bold text-lg text-violet-400 flex items-center gap-2">
-                <span class="text-2xl">🏆</span>
+                <i data-lucide="award" class="w-5 h-5"></i>
                 Ranking
               </h3>
               <div class="flex items-center gap-2">
                 <button id="btnOrdenacaoDecrescente"
-                  class="px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 bg-violet-500/20 text-violet-300 border border-violet-500/30 hover:bg-violet-500/30 active:scale-95"
+                  class="px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 bg-violet-500/20 text-violet-300 border border-violet-500/30 hover:bg-violet-500/30 active:scale-95 flex items-center gap-1"
                   title="Maior tempo primeiro (quem mais demora)">
-                  ⬇️ Decrescente
+                  <i data-lucide="chevron-down" class="w-3 h-3"></i> Decrescente
                 </button>
                 <button id="btnOrdenacaoCrescente"
-                  class="px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 bg-slate-700/30 text-slate-400 border border-slate-600/30 hover:bg-slate-600/40 hover:text-slate-300 active:scale-95"
+                  class="px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 bg-slate-700/30 text-slate-400 border border-slate-600/30 hover:bg-slate-600/40 hover:text-slate-300 active:scale-95 flex items-center gap-1"
                   title="Menor tempo primeiro (quem é mais rápido)">
-                  ⬆️ Crescente
+                  <i data-lucide="chevron-up" class="w-3 h-3"></i> Crescente
                 </button>
               </div>
             </div>
@@ -2329,7 +2565,9 @@
         <div class="mb-6">
           <div class="flex items-center gap-2 mb-4">
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
-            <h2 class="text-sm font-semibold text-blue-400 uppercase tracking-wider px-3">📈 Tendências Temporais</h2>
+            <h2 class="text-sm font-semibold text-blue-400 uppercase tracking-wider px-3 flex items-center gap-2">
+              <i data-lucide="line-chart" class="w-4 h-4"></i> Tendências Temporais
+            </h2>
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
           </div>
           <div class="grid grid-cols-12 gap-6">
@@ -2361,7 +2599,9 @@
         <div class="mb-6">
           <div class="flex items-center gap-2 mb-4">
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-violet-500/50 to-transparent"></div>
-            <h2 class="text-sm font-semibold text-violet-400 uppercase tracking-wider px-3">🏢 Análise por Unidade</h2>
+            <h2 class="text-sm font-semibold text-violet-400 uppercase tracking-wider px-3 flex items-center gap-2">
+              <i data-lucide="building" class="w-4 h-4"></i> Análise por Unidade
+            </h2>
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-violet-500/50 to-transparent"></div>
           </div>
           <div class="grid grid-cols-12 gap-6">
@@ -2386,7 +2626,9 @@
       <section id="page-vencimento" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">⏰ Protocolos Próximos de Vencer</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="clock" class="w-6 h-6"></i> Protocolos Próximos de Vencer
+            </h2>
             <div class="text-xs text-slate-400">Análise de prazos e vencimentos</div>
           </div>
 
@@ -2500,7 +2742,9 @@
       <section id="page-notificacoes" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📧 Verificação de Notificações de Email</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="mail" class="w-6 h-6"></i> Verificação de Notificações de Email
+            </h2>
             <div class="text-xs text-slate-400">Histórico e estatísticas de emails enviados</div>
           </div>
 
@@ -2522,9 +2766,9 @@
               <select id="filtroStatusNotificacao"
                 class="w-full px-4 py-3 bg-slate-800/50 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all">
                 <option value="">Todos</option>
-                <option value="enviado">✅ Enviado</option>
-                <option value="erro">❌ Erro</option>
-                <option value="pendente">⏳ Pendente</option>
+                <option value="enviado">Enviado</option>
+                <option value="erro">Erro</option>
+                <option value="pendente">Pendente</option>
               </select>
             </div>
             <div>
@@ -2534,11 +2778,11 @@
               <select id="filtroTipoNotificacao"
                 class="w-full px-4 py-3 bg-slate-800/50 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all">
                 <option value="">Todos os tipos</option>
-                <option value="15_dias">🟢 15 Dias Antes</option>
-                <option value="vencimento">⚠️ Vencimento Hoje</option>
-                <option value="30_dias_vencido">🟡 30 Dias Vencido</option>
-                <option value="60_dias_vencido">🔴 60+ Dias Vencido</option>
-                <option value="resumo_geral">📋 Resumo Geral</option>
+                <option value="15_dias">15 Dias Antes</option>
+                <option value="vencimento">Vencimento Hoje</option>
+                <option value="30_dias_vencido">30 Dias Vencido</option>
+                <option value="60_dias_vencido">60+ Dias Vencido</option>
+                <option value="resumo_geral">Resumo Geral</option>
               </select>
             </div>
           </div>
@@ -2602,12 +2846,12 @@
             </div>
             <div class="flex items-end gap-2">
               <button id="notificacoes-btn-aplicar"
-                class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-semibold">
-                🔍 Aplicar
+                class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-semibold flex items-center justify-center gap-2">
+                <i data-lucide="search" class="w-4 h-4"></i> Aplicar
               </button>
               <button id="notificacoes-btn-limpar"
-                class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition-colors">
-                🗑️ Limpar
+                class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="trash-2" class="w-4 h-4"></i> Limpar
               </button>
             </div>
           </div>
@@ -2616,7 +2860,9 @@
         <!-- Seção: Controle Manual de Envio -->
         <div class="glass rounded-2xl p-6 mb-6">
           <div class="mb-4">
-            <h3 class="font-semibold text-lg text-cyan-400 mb-2">📤 Controle Manual de Envio</h3>
+            <h3 class="font-semibold text-lg text-cyan-400 mb-2 flex items-center gap-2">
+              <i data-lucide="send" class="w-5 h-5"></i> Controle Manual de Envio
+            </h3>
             <p class="text-sm text-slate-400">
               Carregue vencimentos, selecione quais secretarias receberão emails e envie manualmente.
             </p>
@@ -2669,9 +2915,9 @@
 
             <div class="mt-4 pt-4 border-t border-slate-700">
               <button id="notificacoes-btn-enviar"
-                class="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                class="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 disabled>
-                📧 Enviar Emails Selecionados
+                <i data-lucide="send" class="w-5 h-5"></i> Enviar Emails Selecionados
               </button>
             </div>
 
@@ -2732,7 +2978,9 @@
       <section id="page-tema" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📑 Manifestações por Tema</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="file-text" class="w-6 h-6"></i> Manifestações por Tema
+            </h2>
             <div class="text-xs text-slate-400">Análise detalhada por tema</div>
           </div>
 
@@ -2853,7 +3101,9 @@
       <section id="page-assunto" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📝 Manifestações por Assunto</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="clipboard-edit" class="w-6 h-6"></i> Manifestações por Assunto
+            </h2>
             <div class="text-xs text-slate-400">Análise detalhada por assunto</div>
           </div>
 
@@ -2964,7 +3214,9 @@
       <section id="page-tipo" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📋 Tipos de Manifestação</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="list" class="w-6 h-6"></i> Tipos de Manifestação
+            </h2>
             <div class="text-xs text-slate-400">Análise por tipo de manifestação</div>
           </div>
 
@@ -3025,7 +3277,9 @@
       <section id="page-responsavel" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">👥 Responsáveis pelo Tratamento da Demanda</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="users" class="w-6 h-6"></i> Responsáveis pelo Tratamento da Demanda
+            </h2>
             <div class="text-xs text-slate-400">Análise por responsável</div>
           </div>
 
@@ -3098,7 +3352,9 @@
       <section id="page-canal" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📞 Canais de Atendimento</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="phone" class="w-6 h-6"></i> Canais de Atendimento
+            </h2>
             <div class="text-xs text-slate-400">Análise por canal de entrada</div>
           </div>
 
@@ -3154,7 +3410,9 @@
       <section id="page-prioridade" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">⚡ Prioridades das Demandas</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="zap" class="w-6 h-6"></i> Prioridades das Demandas
+            </h2>
             <div class="text-xs text-slate-400">Análise por nível de prioridade</div>
           </div>
 
@@ -3221,7 +3479,9 @@
       <section id="page-status" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📊 Status das Manifestações</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="bar-chart-2" class="w-6 h-6"></i> Status das Manifestações
+            </h2>
             <div class="text-xs text-slate-400">Análise por status</div>
           </div>
 
@@ -3276,7 +3536,9 @@
       <section id="page-bairro" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">🏘️ Análise por Bairro</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="map" class="w-6 h-6"></i> Análise por Bairro
+            </h2>
             <div class="text-xs text-slate-400">Análise geográfica por bairro</div>
           </div>
 
@@ -3363,7 +3625,9 @@
       <section id="page-cadastrante" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">👤 Por Cadastrante / Unidade</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="user" class="w-6 h-6"></i> Por Cadastrante / Unidade
+            </h2>
             <div class="text-xs text-slate-400">Análise por servidor e unidade de cadastro</div>
           </div>
 
@@ -3468,7 +3732,9 @@
       <section id="page-reclamacoes" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">🚨 Reclamações e Denúncias</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="alert-triangle" class="w-6 h-6"></i> Reclamações e Denúncias
+            </h2>
             <div class="text-xs text-slate-400">Análise de reclamações e denúncias</div>
           </div>
 
@@ -3541,7 +3807,9 @@
       <!-- Página: Projeção 2026 -->
       <section id="page-projecao-2026" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
-          <h2 class="neon text-xl font-bold">📈 Projeção 2026</h2>
+          <h2 class="neon text-xl font-bold flex items-center gap-3">
+            <i data-lucide="trending-up" class="w-6 h-6"></i> Projeção 2026
+          </h2>
           <p class="text-slate-400 text-sm mt-2">Análise de tendências e projeções baseadas em dados históricos com
             cálculo de sazonalidade e crescimento real</p>
         </header>
@@ -3570,7 +3838,9 @@
         <!-- Gráficos Principais -->
         <div class="grid grid-cols-12 gap-6 mb-6">
           <div class="col-span-12 glass rounded-2xl p-5">
-            <h3 class="font-semibold mb-4 text-cyan-400">📊 Tendência Mensal (Histórico + Projeção)</h3>
+            <h3 class="font-semibold mb-4 text-cyan-400 flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-5 h-5"></i> Tendência Mensal (Histórico + Projeção)
+            </h3>
             <p class="text-slate-400 text-xs mb-4">Evolução histórica e projeção para 2026 baseada em análise de
               tendência e sazonalidade</p>
             <canvas id="chartProjecaoMensal"></canvas>
@@ -3581,7 +3851,9 @@
         <!-- Análise de Crescimento e Sazonalidade -->
         <div class="grid grid-cols-12 gap-6 mb-6">
           <div class="col-span-12 lg:col-span-6 glass rounded-2xl p-5">
-            <h3 class="font-semibold mb-4 text-violet-400">📈 Crescimento Percentual Mês a Mês</h3>
+            <h3 class="font-semibold mb-4 text-violet-400 flex items-center gap-2">
+              <i data-lucide="trending-up" class="w-5 h-5"></i> Crescimento Percentual Mês a Mês
+            </h3>
             <p class="text-slate-400 text-xs mb-4">Variação percentual entre meses consecutivos (histórico e projeção)
             </p>
             <canvas id="chartCrescimentoPercentual"></canvas>
@@ -3597,7 +3869,9 @@
         <!-- Comparação Anual -->
         <div class="grid grid-cols-12 gap-6 mb-6">
           <div class="col-span-12 glass rounded-2xl p-5">
-            <h3 class="font-semibold mb-4 text-cyan-400">📊 Comparação Anual: Média Histórica vs Projeção 2026</h3>
+            <h3 class="font-semibold mb-4 text-cyan-400 flex items-center gap-2">
+              <i data-lucide="bar-chart-2" class="w-5 h-5"></i> Comparação Anual: Média Histórica vs Projeção 2026
+            </h3>
             <p class="text-slate-400 text-xs mb-4">Comparação mês a mês entre a média histórica e a projeção para 2026
             </p>
             <canvas id="chartComparacaoAnual"></canvas>
@@ -3623,7 +3897,9 @@
         <!-- Rankings e Listas -->
         <div class="grid grid-cols-12 gap-6 mb-6">
           <div class="col-span-12 lg:col-span-4 glass rounded-2xl p-5">
-            <h3 class="font-semibold mb-4 text-violet-400">🏆 Top Temas</h3>
+            <h3 class="font-semibold mb-4 text-violet-400 flex items-center gap-2">
+              <i data-lucide="award" class="w-5 h-5"></i> Top Temas
+            </h3>
             <div id="listaTemasProjecao" class="space-y-2 max-h-[400px] overflow-y-auto">
               <div class="text-center text-slate-400 py-4">Carregando...</div>
             </div>
@@ -3658,7 +3934,7 @@
         <div class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-3">
-              <div class="text-2xl">🔍</div>
+              <i data-lucide="search" class="w-8 h-8 text-cyan-400"></i>
               <h2 class="neon text-xl font-bold">Filtros Avançados</h2>
             </div>
             <div class="flex items-center gap-3">
@@ -3701,17 +3977,17 @@
               <button id="btnFiltrosCompostos"
                 class="px-4 py-2 bg-purple-500/20 border border-purple-500/50 rounded-lg text-purple-300 hover:bg-purple-500/30 transition-colors flex items-center gap-2"
                 title="Criar filtros compostos com operadores AND/OR">
-                <span>⚙️</span>
+                <i data-lucide="settings" class="w-4 h-4"></i>
                 <span>Filtros Compostos</span>
               </button>
               <button id="btnAplicarFiltros"
                 class="px-4 py-2 bg-green-500/20 border border-green-500/50 rounded-lg text-green-300 hover:bg-green-500/30 transition-colors flex items-center gap-2">
-                <span>✓</span>
+                <i data-lucide="check" class="w-4 h-4"></i>
                 <span>Aplicar Filtros</span>
               </button>
               <button id="btnLimparTodos"
                 class="px-4 py-2 bg-slate-700/50 border border-slate-600/50 rounded-lg text-slate-300 hover:bg-slate-700/70 transition-colors flex items-center gap-2">
-                <span>↻</span>
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                 <span>Limpar Todos</span>
               </button>
             </div>
@@ -3902,7 +4178,9 @@
       <section id="page-unidades-saude" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">🏥 Unidades de Saúde</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="hospital" class="w-6 h-6"></i> Unidades de Saúde
+            </h2>
             <div class="text-xs text-slate-400">Análise por unidade de saúde</div>
           </div>
 
@@ -3938,7 +4216,9 @@
         </header>
         <div id="unidadeConteudo">
           <div class="glass rounded-2xl p-12 text-center">
-            <div class="text-6xl mb-4">🏥</div>
+            <div class="text-6xl mb-4 text-slate-600">
+              <i data-lucide="hospital" class="w-20 h-20 mx-auto"></i>
+            </div>
             <h3 class="text-xl font-semibold text-slate-300 mb-2">Selecione uma Unidade de Saúde</h3>
             <p class="text-slate-400">Use o menu acima para escolher uma unidade e visualizar seus dados</p>
           </div>
@@ -4224,8 +4504,8 @@
           <div class="mb-8">
             <div class="inline-block relative">
               <div
-                class="w-32 h-32 md:w-40 md:h-40 mx-auto rounded-full bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 flex items-center justify-center text-6xl md:text-7xl">
-                🏗️
+                class="w-32 h-32 md:w-40 md:h-40 mx-auto rounded-full bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 flex items-center justify-center">
+                <i data-lucide="construction" class="w-20 h-20 text-white"></i>
               </div>
             </div>
           </div>
@@ -4243,7 +4523,9 @@
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <div class="glass rounded-xl p-6 hover:scale-105 transition-transform duration-100">
-              <div class="text-4xl mb-4">📊</div>
+              <div class="text-4xl mb-4 text-cyan-400">
+                <i data-lucide="bar-chart-2" class="w-12 h-12 mx-auto"></i>
+              </div>
               <h3 class="text-xl font-bold text-cyan-300 mb-2">Análises Detalhadas</h3>
               <p class="text-sm text-slate-400">
                 Visualize dados por status, categoria, departamento e muito mais
@@ -4251,7 +4533,9 @@
             </div>
 
             <div class="glass rounded-xl p-6 hover:scale-105 transition-transform duration-100">
-              <div class="text-4xl mb-4">🗺️</div>
+              <div class="text-4xl mb-4 text-purple-400">
+                <i data-lucide="map" class="w-12 h-12 mx-auto"></i>
+              </div>
               <h3 class="text-xl font-bold text-purple-300 mb-2">Análise Geográfica</h3>
               <p class="text-sm text-slate-400">
                 Mapeamento de ocorrências por bairro e localização
@@ -4259,7 +4543,9 @@
             </div>
 
             <div class="glass rounded-xl p-6 hover:scale-105 transition-transform duration-100">
-              <div class="text-4xl mb-4">⏱️</div>
+              <div class="text-4xl mb-4 text-pink-400">
+                <i data-lucide="clock" class="w-12 h-12 mx-auto"></i>
+              </div>
               <h3 class="text-xl font-bold text-pink-300 mb-2">Tempo de Resolução</h3>
               <p class="text-sm text-slate-400">
                 Acompanhe o tempo médio de resolução dos serviços
@@ -4274,7 +4560,7 @@
         <div class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-3">
-              <div class="text-2xl">🔍</div>
+              <i data-lucide="search" class="w-8 h-8 text-cyan-400"></i>
               <h2 class="neon text-xl font-bold">Filtros Avançados • Zeladoria</h2>
             </div>
             <div class="flex items-center gap-3">
@@ -4417,7 +4703,9 @@
       <section id="page-zeladoria-overview" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📊 Visão Geral • Zeladoria</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="layout-dashboard" class="w-6 h-6"></i> Visão Geral • Zeladoria
+            </h2>
             <div class="text-xs text-slate-400">Dashboard executivo de zeladoria</div>
           </div>
 
@@ -4445,7 +4733,9 @@
         <section class="mb-6">
           <div class="flex items-center gap-2 mb-4">
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
-            <h2 class="text-sm font-semibold text-blue-400 uppercase tracking-wider px-3">📈 Análises</h2>
+            <h2 class="text-sm font-semibold text-blue-400 uppercase tracking-wider px-3 flex items-center gap-2">
+              <i data-lucide="chart-pie" class="w-4 h-4"></i> Análises
+            </h2>
             <div class="h-px flex-1 bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
           </div>
           <div class="grid grid-cols-12 gap-6">
@@ -4512,7 +4802,7 @@
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <div class="text-2xl">👥</div>
+              <i data-lucide="users" class="w-8 h-8 text-cyan-400"></i>
               <div>
                 <h2 class="neon text-xl font-bold">Gestão de Usuários</h2>
                 <p class="text-xs text-slate-400">Controle de acessos e níveis de permissão</p>
@@ -4554,7 +4844,9 @@
       <section id="page-zeladoria-status" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📊 Análise por Status • Zeladoria</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="activity" class="w-6 h-6"></i> Análise por Status • Zeladoria
+            </h2>
             <div class="text-xs text-slate-400">Distribuição de demandas por status</div>
           </div>
 
@@ -4622,7 +4914,9 @@
       <section id="page-zeladoria-categoria" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📂 Análise por Categoria • Zeladoria</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="folder" class="w-6 h-6"></i> Análise por Categoria • Zeladoria
+            </h2>
             <div class="text-xs text-slate-400">Distribuição por tipo de demanda</div>
           </div>
 
@@ -4698,7 +4992,9 @@
       <section id="page-zeladoria-departamento" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">🏢 Análise por Departamento • Zeladoria</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="building" class="w-6 h-6"></i> Análise por Departamento • Zeladoria
+            </h2>
             <div class="text-xs text-slate-400">Distribuição por departamento responsável</div>
           </div>
 
@@ -4730,7 +5026,9 @@
       <section id="page-zeladoria-bairro" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">🏘️ Análise por Bairro • Zeladoria</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="map-pin" class="w-6 h-6"></i> Análise por Bairro • Zeladoria
+            </h2>
             <div class="text-xs text-slate-400">Distribuição geográfica das demandas</div>
           </div>
 
@@ -4762,7 +5060,9 @@
       <section id="page-zeladoria-responsavel" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">👥 Análise por Responsável • Zeladoria</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="users" class="w-6 h-6"></i> Análise por Responsável • Zeladoria
+            </h2>
             <div class="text-xs text-slate-400">Distribuição por responsável</div>
           </div>
 
@@ -4794,7 +5094,9 @@
       <section id="page-zeladoria-canal" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📞 Análise por Canal • Zeladoria</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="phone" class="w-6 h-6"></i> Análise por Canal • Zeladoria
+            </h2>
             <div class="text-xs text-slate-400">Distribuição por canal de entrada</div>
           </div>
 
@@ -4826,7 +5128,9 @@
       <section id="page-zeladoria-tempo" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">⏱️ Tempo de Resolução • Zeladoria</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="clock" class="w-6 h-6"></i> Tempo de Resolução • Zeladoria
+            </h2>
             <div class="text-xs text-slate-400">Análise de eficiência no atendimento</div>
           </div>
 
@@ -4886,7 +5190,9 @@
       <section id="page-zeladoria-mensal" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📅 Análise Mensal • Zeladoria</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="calendar" class="w-6 h-6"></i> Análise Mensal • Zeladoria
+            </h2>
             <div class="text-xs text-slate-400">Evolução temporal das demandas</div>
           </div>
 
@@ -4918,7 +5224,9 @@
       <section id="page-zeladoria-geografica" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">🗺️ Análise Geográfica • Zeladoria</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="map" class="w-6 h-6"></i> Análise Geográfica • Zeladoria
+            </h2>
             <div class="text-xs text-slate-400">Distribuição geográfica das demandas</div>
           </div>
 
@@ -4952,7 +5260,9 @@
       <section id="page-zeladoria-mapa" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">🗺️ Mapa Interativo • Zeladoria</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="map" class="w-6 h-6"></i> Mapa Interativo • Zeladoria
+            </h2>
             <div class="text-xs text-slate-400">Visualização geográfica das demandas</div>
           </div>
           <div id="zeladoria-mapa-stats" class="mb-4">
@@ -5021,7 +5331,9 @@
       <section id="page-zeladoria-colab-demandas" style="display: none;">
         <div class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-2xl font-bold">📋 Demandas do Colab</h2>
+            <h2 class="neon text-2xl font-bold flex items-center gap-3">
+              <i data-lucide="list-checks" class="w-8 h-8"></i> Demandas do Colab
+            </h2>
             <button onclick="loadSection('zeladoria-colab-criar')"
               class="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-sm font-semibold transition-colors">
               ➕ Nova Demanda
@@ -5057,7 +5369,9 @@
 
       <section id="page-zeladoria-colab-criar" style="display: none;">
         <div class="glass rounded-2xl p-6 mb-6">
-          <h2 class="neon text-2xl font-bold mb-4">➕ Criar Nova Demanda</h2>
+          <h2 class="neon text-2xl font-bold mb-4 flex items-center gap-3">
+            <i data-lucide="plus-circle" class="w-8 h-8"></i> Criar Nova Demanda
+          </h2>
           <form id="zeladoria-colab-form-criar" class="space-y-4">
             <div>
               <label class="block text-sm text-slate-400 mb-2">Descrição *</label>
@@ -5122,7 +5436,9 @@
 
       <section id="page-zeladoria-colab-categorias" style="display: none;">
         <div class="glass rounded-2xl p-6 mb-6">
-          <h2 class="neon text-2xl font-bold mb-4">🏷️ Categorias do Colab</h2>
+          <h2 class="neon text-2xl font-bold mb-4 flex items-center gap-3">
+            <i data-lucide="tags" class="w-8 h-8"></i> Categorias do Colab
+          </h2>
         </div>
         <div id="zeladoria-colab-lista-categorias" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <div class="glass rounded-xl p-6 text-center text-slate-400">
@@ -5134,7 +5450,9 @@
       <section id="page-zeladoria-colab-mapa" style="display: none;">
         <div class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-2xl font-bold">🗺️ Mapa Interativo - Demandas Colab</h2>
+            <h2 class="neon text-2xl font-bold flex items-center gap-3">
+              <i data-lucide="map" class="w-8 h-8"></i> Mapa Interativo - Demandas Colab
+            </h2>
           </div>
           <div id="zeladoria-colab-mapa-stats" class="mb-4">
             <div class="glass rounded-lg p-3 text-center text-slate-400">Carregando estatísticas...</div>
@@ -5194,8 +5512,8 @@
           <div class="mb-8">
             <div class="inline-block relative">
               <div
-                class="w-32 h-32 md:w-40 md:h-40 mx-auto rounded-full bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 flex items-center justify-center text-6xl md:text-7xl">
-                📋
+                class="w-32 h-32 md:w-40 md:h-40 mx-auto rounded-full bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 flex items-center justify-center">
+                <i data-lucide="file-text" class="w-20 h-20 text-white"></i>
               </div>
             </div>
           </div>
@@ -5213,21 +5531,27 @@
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <div class="glass rounded-xl p-6 hover:scale-105 transition-transform duration-100">
-              <div class="text-4xl mb-4">📊</div>
+              <div class="text-4xl mb-4 text-cyan-400">
+                <i data-lucide="bar-chart-2" class="w-12 h-12 mx-auto"></i>
+              </div>
               <h3 class="text-xl font-bold text-cyan-300 mb-2">Análises Detalhadas</h3>
               <p class="text-sm text-slate-400">
                 Visualize dados por status, tipo de informação, responsável e muito mais
               </p>
             </div>
             <div class="glass rounded-xl p-6 hover:scale-105 transition-transform duration-100">
-              <div class="text-4xl mb-4">📈</div>
+              <div class="text-4xl mb-4 text-emerald-400">
+                <i data-lucide="trending-up" class="w-12 h-12 mx-auto"></i>
+              </div>
               <h3 class="text-xl font-bold text-emerald-300 mb-2">Métricas em Tempo Real</h3>
               <p class="text-sm text-slate-400">
                 Acompanhe o desempenho e tempo médio de resposta das solicitações
               </p>
             </div>
             <div class="glass rounded-xl p-6 hover:scale-105 transition-transform duration-100">
-              <div class="text-4xl mb-4">🔍</div>
+              <div class="text-4xl mb-4 text-violet-400">
+                <i data-lucide="search" class="w-12 h-12 mx-auto"></i>
+              </div>
               <h3 class="text-xl font-bold text-violet-300 mb-2">Transparência</h3>
               <p class="text-sm text-slate-400">
                 Acesso transparente às informações públicas solicitadas pelos cidadãos
@@ -5251,7 +5575,9 @@
       <section id="page-esic-overview" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📊 Visão Geral • E-SIC</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="layout-dashboard" class="w-6 h-6"></i> Visão Geral • E-SIC
+            </h2>
             <div class="text-xs text-slate-400">Dashboard executivo</div>
           </div>
 
@@ -5321,7 +5647,9 @@
       <section id="page-esic-status" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📈 Solicitações por Status • E-SIC</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="activity" class="w-6 h-6"></i> Solicitações por Status • E-SIC
+            </h2>
           </div>
         </header>
 
@@ -5342,7 +5670,9 @@
       <section id="page-esic-tipo-informacao" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📑 Solicitações por Tipo de Informação • E-SIC</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="file-text" class="w-6 h-6"></i> Solicitações por Tipo de Informação • E-SIC
+            </h2>
           </div>
         </header>
 
@@ -5361,7 +5691,9 @@
       <section id="page-esic-responsavel" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">👤 Solicitações por Responsável • E-SIC</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="user" class="w-6 h-6"></i> Solicitações por Responsável • E-SIC
+            </h2>
           </div>
         </header>
 
@@ -5380,7 +5712,9 @@
       <section id="page-esic-unidade" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">🏢 Solicitações por Unidade • E-SIC</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="building" class="w-6 h-6"></i> Solicitações por Unidade • E-SIC
+            </h2>
           </div>
         </header>
 
@@ -5399,7 +5733,9 @@
       <section id="page-esic-canal" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📞 Solicitações por Canal • E-SIC</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="phone" class="w-6 h-6"></i> Solicitações por Canal • E-SIC
+            </h2>
           </div>
         </header>
 
@@ -5418,7 +5754,9 @@
       <section id="page-esic-mensal" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="neon text-xl font-bold">📅 Análise Mensal • E-SIC</h2>
+            <h2 class="neon text-xl font-bold flex items-center gap-3">
+              <i data-lucide="calendar" class="w-6 h-6"></i> Análise Mensal • E-SIC
+            </h2>
           </div>
         </header>
 
@@ -5437,7 +5775,9 @@
       <section id="page-central-zeladoria" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h1 class="neon text-2xl font-bold">🧹 Manual do Módulo Zeladoria</h1>
+            <h1 class="neon text-2xl font-bold flex items-center gap-3">
+              <i data-lucide="book-open" class="w-8 h-8"></i> Manual do Módulo Zeladoria
+            </h1>
             <button onclick="window.switchSection('zeladoria')"
               class="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-sm font-semibold transition-colors">
               🚀 Acessar Módulo Completo
@@ -5608,7 +5948,9 @@
       <section id="page-central-ouvidoria" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h1 class="neon text-2xl font-bold">📣 Manual do Módulo Ouvidoria</h1>
+            <h1 class="neon text-2xl font-bold flex items-center gap-3">
+              <i data-lucide="megaphone" class="w-8 h-8"></i> Manual do Módulo Ouvidoria
+            </h1>
             <button onclick="window.switchSection('ouvidoria')"
               class="px-4 py-2 bg-violet-500 hover:bg-violet-600 rounded-lg text-sm font-semibold transition-colors">
               🚀 Acessar Módulo Completo
@@ -5794,7 +6136,9 @@
       <section id="page-central-esic" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h1 class="neon text-2xl font-bold">📋 Manual do Módulo E-SIC</h1>
+            <h1 class="neon text-2xl font-bold flex items-center gap-3">
+              <i data-lucide="clipboard-list" class="w-8 h-8"></i> Manual do Módulo E-SIC
+            </h1>
             <button onclick="window.switchSection('esic')"
               class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-sm font-semibold transition-colors">
               🚀 Acessar Módulo Completo
@@ -5833,7 +6177,9 @@
 
           <!-- Como usar -->
           <div class="glass rounded-2xl p-6">
-            <h2 class="text-xl font-bold text-emerald-300 mb-4">🎯 Como Usar</h2>
+            <h2 class="text-xl font-bold text-emerald-300 mb-4 flex items-center gap-2">
+              <i data-lucide="target" class="w-6 h-6"></i> Como Usar
+            </h2>
             <div class="space-y-4">
               <div class="flex gap-4">
                 <div
@@ -5879,7 +6225,9 @@
 
           <!-- Páginas disponíveis -->
           <div class="glass rounded-2xl p-6">
-            <h2 class="text-xl font-bold text-emerald-300 mb-4">📊 Páginas e Análises Disponíveis</h2>
+            <h2 class="text-xl font-bold text-emerald-300 mb-4 flex items-center gap-2">
+              <i data-lucide="layers" class="w-6 h-6"></i> Páginas e Análises Disponíveis
+            </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="bg-slate-800/50 rounded-lg p-4">
                 <div class="font-semibold text-emerald-300 mb-2">🏠 Home</div>
@@ -5954,7 +6302,9 @@
       <section id="page-central-cora" style="display: none;">
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h1 class="neon text-2xl font-bold">🛰️ Manual do Módulo CORA</h1>
+            <h1 class="neon text-2xl font-bold flex items-center gap-3">
+              <i data-lucide="satellite" class="w-8 h-8"></i> Manual do Módulo CORA
+            </h1>
             <button onclick="loadSection('cora-chat')"
               class="px-4 py-2 bg-amber-500 hover:bg-amber-600 rounded-lg text-sm font-semibold transition-colors">
               🚀 Acessar Chat da CORA
@@ -6143,7 +6493,9 @@
         <header class="glass rounded-2xl p-6 mb-6">
           <div class="flex items-center justify-between mb-4">
             <div>
-              <h1 class="neon text-3xl font-bold mb-2">⚙️ Configurações Administrativas</h1>
+              <h1 class="neon text-3xl font-bold mb-2 flex items-center gap-3">
+                <i data-lucide="settings" class="w-10 h-10"></i> Configurações Administrativas
+              </h1>
               <p class="text-slate-400">Gerencie todas as configurações do sistema</p>
             </div>
           </div>
@@ -6151,14 +6503,22 @@
 
         <!-- Tabs de navegação -->
         <div class="config-tabs glass rounded-2xl p-4 mb-6 flex flex-wrap gap-2">
-          <button class="config-tab active" onclick="showConfigTab('cache')">⚡ Cache</button>
-          <button class="config-tab" onclick="showConfigTab('notifications')">📧 Notificações</button>
-          <button class="config-tab" onclick="showConfigTab('logs')">📝 Logs</button>
-          <button class="config-tab" onclick="showConfigTab('sla')">⏱️ SLA</button>
-          <button class="config-tab" onclick="showConfigTab('integrations')">🔗 Integrações</button>
-          <button class="config-tab" onclick="showConfigTab('secretarias')">🏛️ Secretarias</button>
-          <button class="config-tab" onclick="showConfigTab('downloads')">📥 Downloads</button>
-          <button class="config-tab" onclick="showConfigTab('system')">📊 Sistema</button>
+          <button class="config-tab active flex items-center gap-2" onclick="showConfigTab('cache')">
+            <i data-lucide="zap" class="w-4 h-4"></i> Cache</button>
+          <button class="config-tab flex items-center gap-2" onclick="showConfigTab('notifications')">
+            <i data-lucide="mail" class="w-4 h-4"></i> Notificações</button>
+          <button class="config-tab flex items-center gap-2" onclick="showConfigTab('logs')">
+            <i data-lucide="file-text" class="w-4 h-4"></i> Logs</button>
+          <button class="config-tab flex items-center gap-2" onclick="showConfigTab('sla')">
+            <i data-lucide="timer" class="w-4 h-4"></i> SLA</button>
+          <button class="config-tab flex items-center gap-2" onclick="showConfigTab('integrations')">
+            <i data-lucide="link" class="w-4 h-4"></i> Integrações</button>
+          <button class="config-tab flex items-center gap-2" onclick="showConfigTab('secretarias')">
+            <i data-lucide="building-2" class="w-4 h-4"></i> Secretarias</button>
+          <button class="config-tab flex items-center gap-2" onclick="showConfigTab('downloads')">
+            <i data-lucide="download" class="w-4 h-4"></i> Downloads</button>
+          <button class="config-tab flex items-center gap-2" onclick="showConfigTab('system')">
+            <i data-lucide="activity" class="w-4 h-4"></i> Sistema</button>
         </div>
 
         <!-- Conteúdo das seções -->
@@ -6183,7 +6543,8 @@
           <div class="flex items-start justify-between mb-4">
             <div>
               <h2 class="text-lg font-semibold text-cyan-300 flex items-center gap-2">
-                <span>🏛️ Informações de Secretarias</span>
+                <i data-lucide="landmark" class="w-5 h-5"></i>
+                <span>Informações de Secretarias</span>
               </h2>
               <p class="text-xs text-slate-400 mt-1">
                 Dados carregados automaticamente da planilha <strong>Dados e emails.xlsx</strong>.
@@ -6197,7 +6558,7 @@
 
           <div id="secretariasInfoContent" class="space-y-4">
             <div id="secretariasInfoLoading" class="flex items-center gap-3 text-sm text-slate-300">
-              <span class="animate-spin text-lg">⏳</span>
+              <i data-lucide="loader-2" class="w-5 h-5 animate-spin text-cyan-400"></i>
               <span>Carregando dados das secretarias...</span>
             </div>
 
@@ -6227,9 +6588,9 @@
               </div>
               <div class="flex items-center gap-2">
                 <button id="secretariasInfoPrint"
-                  class="px-4 py-2 rounded-lg bg-cyan-500/90 hover:bg-cyan-400 text-slate-900 text-sm font-semibold shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
+                  class="flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500/90 hover:bg-cyan-400 text-slate-900 text-sm font-semibold shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
                   disabled>
-                  🖨️ Imprimir Secretaria Selecionada
+                  <i data-lucide="printer" class="w-4 h-4"></i> Imprimir Secretaria Selecionada
                 </button>
                 <button id="secretariasInfoCancel"
                   class="px-3 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-xs text-slate-200">
@@ -6378,6 +6739,12 @@
         return;
       }
     });
+  </script>
+  <script>
+    // Inicializar Lucide Icons
+    if (window.lucide) {
+      lucide.createIcons();
+    }
   </script>
   <script src="/scripts/pages/admin/users.js"></script>
 </body>

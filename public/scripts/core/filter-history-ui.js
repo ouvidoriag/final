@@ -7,7 +7,7 @@
  * CÉREBRO X-3
  */
 
-(function() {
+(function () {
   'use strict';
 
   /**
@@ -45,7 +45,7 @@
       // Criar botão toggle
       const button = document.createElement('button');
       button.className = 'filter-history-toggle';
-      button.innerHTML = '📋 Histórico';
+      button.innerHTML = '<i data-lucide="history" class="w-4 h-4 mr-2"></i> Histórico';
       button.style.cssText = `
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         color: white;
@@ -179,10 +179,10 @@
 
         // Seção de Favoritos
         if (favorites.length > 0) {
-          const favoritesSection = this.createSection('⭐ Favoritos', favorites, async (item) => {
+          const favoritesSection = this.createSection('<i data-lucide="star" class="w-4 h-4 mr-2 text-yellow-400"></i> Favoritos', favorites, async (item) => {
             // Marcar como usado no backend
             if (item.id && window.filterHistory && window.filterHistory.markAsUsed) {
-              await window.filterHistory.markAsUsed(item.id).catch(() => {});
+              await window.filterHistory.markAsUsed(item.id).catch(() => { });
             }
             window.filterHistory.apply(item.filters);
             dropdown.style.display = 'none';
@@ -205,10 +205,10 @@
 
         // Seção de Recentes
         if (recent.length > 0) {
-          const recentSection = this.createSection('🕒 Recentes', recent, async (item) => {
+          const recentSection = this.createSection('<i data-lucide="clock" class="w-4 h-4 mr-2 text-blue-400"></i> Recentes', recent, async (item) => {
             // Marcar como usado no backend
             if (item.id && window.filterHistory && window.filterHistory.markAsUsed) {
-              await window.filterHistory.markAsUsed(item.id).catch(() => {});
+              await window.filterHistory.markAsUsed(item.id).catch(() => { });
             }
             window.filterHistory.apply(item.filters);
             dropdown.style.display = 'none';
@@ -247,6 +247,7 @@
           };
           dropdown.appendChild(clearButton);
         }
+        if (window.lucide) lucide.createIcons();
       } catch (error) {
         if (window.Logger) {
           window.Logger.error('FilterHistoryUI: Erro ao atualizar dropdown:', error);
@@ -355,7 +356,7 @@
 
       const button = document.createElement('button');
       button.className = 'filter-history-floating';
-      button.innerHTML = '📋';
+      button.innerHTML = '<i data-lucide="history" class="w-6 h-6"></i>';
       button.title = 'Histórico de Filtros';
       button.style.cssText = `
         position: fixed;
@@ -440,7 +441,7 @@
       // Conteúdo (carregar do backend)
       let recent = [];
       let favorites = [];
-      
+
       if (window.filterHistory) {
         try {
           const synced = await window.filterHistory.syncWithBackend();
@@ -454,10 +455,10 @@
       }
 
       if (favorites.length > 0) {
-        const favoritesSection = this.createSection('⭐ Favoritos', favorites, async (item) => {
+        const favoritesSection = this.createSection('<i data-lucide="star" class="w-4 h-4 mr-2 text-yellow-500"></i> Favoritos', favorites, async (item) => {
           // Marcar como usado no backend
           if (item.id && window.filterHistory && window.filterHistory.markAsUsed) {
-            await window.filterHistory.markAsUsed(item.id).catch(() => {});
+            await window.filterHistory.markAsUsed(item.id).catch(() => { });
           }
           window.filterHistory.apply(item.filters);
           modal.remove();
@@ -479,10 +480,10 @@
       }
 
       if (recent.length > 0) {
-        const recentSection = this.createSection('🕒 Recentes', recent, async (item) => {
+        const recentSection = this.createSection('<i data-lucide="clock" class="w-4 h-4 mr-2 text-blue-500"></i> Recentes', recent, async (item) => {
           // Marcar como usado no backend
           if (item.id && window.filterHistory && window.filterHistory.markAsUsed) {
-            await window.filterHistory.markAsUsed(item.id).catch(() => {});
+            await window.filterHistory.markAsUsed(item.id).catch(() => { });
           }
           window.filterHistory.apply(item.filters);
           modal.remove();
@@ -523,6 +524,7 @@
       };
 
       document.body.appendChild(modal);
+      if (window.lucide) lucide.createIcons();
 
       if (window.Logger) {
         window.Logger.debug('FilterHistoryUI: Modal exibido');

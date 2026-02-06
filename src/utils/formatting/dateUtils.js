@@ -10,13 +10,13 @@
  */
 export function normalizeDate(dateInput) {
   if (!dateInput) return null;
-  
+
   // Se for objeto Date, converter para YYYY-MM-DD
   if (dateInput instanceof Date) {
     if (isNaN(dateInput.getTime())) return null;
     return dateInput.toISOString().slice(0, 10);
   }
-  
+
   // Se for objeto com propriedades de data (MongoDB Date)
   if (typeof dateInput === 'object' && dateInput !== null) {
     try {
@@ -28,21 +28,35 @@ export function normalizeDate(dateInput) {
       // Ignorar erro
     }
   }
-  
+
+  // Se for número (provável Serial Date do Excel), converter
+  // Ex: 46052 = 2026-02-06 (aproximadamente, começa em 1900-01-01)
+  if (typeof dateInput === 'number' || (typeof dateInput === 'string' && /^\d{5}$/.test(String(dateInput).trim()))) {
+    const serial = Number(dateInput);
+    if (!isNaN(serial) && serial > 25569) { // 25569 = 1970-01-01
+      // Excel base date: 1899-12-30 (por conta do bug de 1900 que considera bissexto)
+      const date = new Date((serial - 25569) * 86400 * 1000);
+      // Ajuste de fuso horário pode ser necessário, mas para data YYYY-MM-DD simples geralmente funciona
+      // Adiciona algumas horas para evitar problemas de fuso caindo no dia anterior
+      date.setHours(12);
+      return date.toISOString().slice(0, 10);
+    }
+  }
+
   const str = String(dateInput).trim();
   if (!str || str === 'null' || str === 'undefined') return null;
-  
+
   // Formato YYYY-MM-DD (já está no formato correto)
   if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
-  
+
   // Formato ISO com hora (2025-01-06T03:00:28.000Z) - EXTRAIR APENAS A DATA
   const isoMatch = str.match(/^(\d{4}-\d{2}-\d{2})/);
   if (isoMatch) return isoMatch[1];
-  
+
   // Formato DD/MM/YYYY
   const match = str.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
   if (match) return `${match[3]}-${match[2]}-${match[1]}`;
-  
+
   return null;
 }
 
@@ -57,19 +71,19 @@ export function getDataCriacao(record) {
     const normalized = normalizeDate(record.dataCriacaoIso);
     if (normalized) return normalized;
   }
-  
+
   // Prioridade 2: dataDaCriacao (100% dos registros têm este campo)
   if (record.dataDaCriacao) {
     const normalized = normalizeDate(record.dataDaCriacao);
     if (normalized) return normalized;
   }
-  
+
   // Prioridade 3: data.data_da_criacao (do JSON)
   if (record.data && typeof record.data === 'object' && record.data.data_da_criacao) {
     const normalized = normalizeDate(record.data.data_da_criacao);
     if (normalized) return normalized;
   }
-  
+
   return null;
 }
 
@@ -84,19 +98,19 @@ export function getDataConclusao(record) {
     const normalized = normalizeDate(record.dataConclusaoIso);
     if (normalized) return normalized;
   }
-  
+
   // Prioridade 2: dataDaConclusao
   if (record.dataDaConclusao) {
     const normalized = normalizeDate(record.dataDaConclusao);
     if (normalized) return normalized;
   }
-  
+
   // Prioridade 3: data.data_da_conclusao (do JSON)
   if (record.data && typeof record.data === 'object' && record.data.data_da_conclusao) {
     const normalized = normalizeDate(record.data.data_da_conclusao);
     if (normalized) return normalized;
   }
-  
+
   return null;
 }
 
@@ -114,22 +128,65 @@ export function getMes(record) {
 }
 
 /**
+ * Classifica o status de um registro conforme regras do Diretor Nilton
+ * 
+ * REGRAS:
+ * - CONCLUÍDAS: Demanda Encerrada ou Arquivamento (exceto indeferimento)
+ * - INDEFERIDAS: Arquivamento de Indeferimento
+ * - EM ABERTO: Todo o resto
+ * 
+ * @param {Object} record - Registro
+ * @returns {'concluida'|'indeferida'|'em-aberto'}
+ */
+export function getStatusCategory(record) {
+  const status = (record.status || '').toLowerCase();
+  const statusDemanda = (record.statusDemanda || '').toLowerCase();
+
+  // INDEFERIDAS: Arquivamento de Indeferimento
+  // Verifica se contém "indefer" (indeferida, indeferido, indeferimento)
+  if (status.includes('indefer') || statusDemanda.includes('indefer')) {
+    return 'indeferida';
+  }
+
+  // CONCLUÍDAS: Demanda Encerrada ou Arquivamento (não indeferimento)
+  // "encerr" captura: encerrada, encerrado, encerramento
+  // "arquiv" captura: arquivado, arquivada, arquivamento
+  if (status.includes('encerr') ||
+    status.includes('arquiv') ||
+    statusDemanda.includes('conclu') ||
+    statusDemanda.includes('encerr')) {
+    return 'concluida';
+  }
+
+  // EM ABERTO: Todo o resto (fora das duas caixas acima)
+  return 'em-aberto';
+}
+
+/**
  * Verifica se um registro está concluído
- * @param {Object} record - Registro do Prisma
+ * @param {Object} record - Registro
  * @returns {boolean} - true se o registro está concluído
  */
 export function isConcluido(record) {
-  // Verificar se tem data de conclusão
-  if (getDataConclusao(record)) return true;
-  
-  // Verificar status
-  const status = (record.status || record.statusDemanda || '').toLowerCase();
-  return status.includes('concluída') || 
-         status.includes('concluida') || 
-         status.includes('encerrada') || 
-         status.includes('finalizada') ||
-         status.includes('resolvida') ||
-         status.includes('arquivamento');
+  return getStatusCategory(record) === 'concluida';
+}
+
+/**
+ * Verifica se um registro está indeferido
+ * @param {Object} record - Registro
+ * @returns {boolean} - true se o registro está indeferido
+ */
+export function isIndeferido(record) {
+  return getStatusCategory(record) === 'indeferida';
+}
+
+/**
+ * Verifica se um registro está em aberto
+ * @param {Object} record - Registro
+ * @returns {boolean} - true se o registro está em aberto
+ */
+export function isEmAberto(record) {
+  return getStatusCategory(record) === 'em-aberto';
 }
 
 /**
@@ -151,7 +208,7 @@ export function getTempoResolucaoEmDias(record, incluirZero = true) {
           finalValue = 1; // Mesmo dia = 1 dia
         }
       }
-      
+
       if (!incluirZero && finalValue === 0) {
         // Continuar tentando calcular das datas
       } else {
@@ -159,11 +216,11 @@ export function getTempoResolucaoEmDias(record, incluirZero = true) {
       }
     }
   }
-  
+
   // Prioridade 2: Calcular a partir das datas ISO
   const dataCriacao = getDataCriacao(record);
   const dataConclusao = getDataConclusao(record);
-  
+
   if (dataCriacao && dataConclusao) {
     const start = new Date(dataCriacao + 'T00:00:00');
     const end = new Date(dataConclusao + 'T00:00:00');
@@ -181,12 +238,12 @@ export function getTempoResolucaoEmDias(record, incluirZero = true) {
       }
     }
   }
-  
+
   // Prioridade 3: Calcular a partir de data.data_da_criacao e data.data_da_conclusao
   if (record.data && typeof record.data === 'object') {
     const dataCriacaoJson = normalizeDate(record.data.data_da_criacao);
     const dataConclusaoJson = normalizeDate(record.data.data_da_conclusao);
-    
+
     if (dataCriacaoJson && dataConclusaoJson) {
       const start = new Date(dataCriacaoJson + 'T00:00:00');
       const end = new Date(dataConclusaoJson + 'T00:00:00');
@@ -205,7 +262,7 @@ export function getTempoResolucaoEmDias(record, incluirZero = true) {
       }
     }
   }
-  
+
   return null;
 }
 
@@ -232,7 +289,7 @@ export function addMesFilter(where, meses) {
       if (match) return `${match[2]}-${match[1]}`;
       return month;
     });
-    
+
     // Adicionar filtro OR para qualquer um dos meses
     if (where.OR) {
       where.AND = [
@@ -264,12 +321,12 @@ export function addMesFilterMongo(filter, meses) {
       if (match) return `${match[2]}-${match[1]}`;
       return month;
     });
-    
+
     // Criar filtro OR para qualquer um dos meses usando regex
     const monthOrFilters = monthFilters.map(month => ({
       dataDaCriacao: { $regex: `^${month}`, $options: 'i' }
     }));
-    
+
     // Se já existe $or, combinar com AND
     if (filter.$or) {
       filter.$and = [

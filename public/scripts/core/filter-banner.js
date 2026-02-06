@@ -87,7 +87,7 @@
         align-items: center;
         gap: 6px;
       `;
-      mainBadge.innerHTML = `<span style="font-size: 14px">🔍</span> FILTROS`;
+      mainBadge.innerHTML = `<i data-lucide="search" style="width: 14px; height: 14px"></i> FILTROS`;
       banner.appendChild(mainBadge);
 
       // Renderizar badges agrupados
@@ -99,7 +99,7 @@
       // Botão Limpar Tudo
       if (showClearAll) {
         const clearButton = document.createElement('button');
-        clearButton.innerHTML = `<span>🗑️</span> Limpar Tudo`;
+        clearButton.innerHTML = `<i data-lucide="trash-2" style="width: 14px; height: 14px"></i> Limpar Tudo`;
         clearButton.style.cssText = `
           background: rgba(244, 63, 94, 0.15);
           color: #fb7185;
@@ -133,6 +133,7 @@
       } else {
         container.appendChild(banner);
       }
+      if (window.lucide) lucide.createIcons();
     },
 
     /**

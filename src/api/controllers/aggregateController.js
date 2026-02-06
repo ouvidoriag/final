@@ -12,7 +12,7 @@ import { optimizedGroupBy, optimizedGroupByMonth } from '../../utils/queryOptimi
 import { getNormalizedField } from '../../utils/formatting/fieldMapper.js';
 import { getDataCriacao, normalizeDate } from '../../utils/formatting/dateUtils.js';
 import { executeAggregation } from '../../utils/dbAggregations.js';
-import { buildTemaPipeline, buildAssuntoPipeline, buildOrgaoMesPipeline } from '../../utils/pipelines/index.js';
+import { buildTemaPipeline, buildAssuntoPipeline, buildOrgaoMesPipeline, buildTemaMesPipeline } from '../../utils/pipelines/index.js';
 import { formatGroupByResult, formatMonthlySeries } from '../../utils/formatting/dataFormatter.js';
 import { sanitizeFilters } from '../../utils/filters/validateFilters.js';
 import { withSmartCache } from '../../utils/cache/smartCache.js';
@@ -797,6 +797,33 @@ export async function countByStatusMes(req, res) {
     const mongoFilter = {};
     if (servidor) mongoFilter.servidor = servidor;
     if (unidadeCadastro) mongoFilter.unidadeCadastro = unidadeCadastro;
+
+    // OTIMIZAÇÃO: Se o campo for Tema, usar pipeline direto para agregação (mais rápido e suporta filtros complexos)
+    if (field && field.toLowerCase() === 'tema' && getMongoClient) {
+      try {
+        const result = await withSmartCache(
+          'temaMes',
+          mongoFilter,
+          async () => {
+            const pipeline = buildTemaMesPipeline(mongoFilter);
+            const result = await executeAggregation(getMongoClient, pipeline);
+            // Formatar para o formato esperado pelo frontend (month, count, theme)
+            return result.map(item => ({
+              month: item.month,
+              count: item.count,
+              theme: item.tema,
+              tema: item.tema // Compatibilidade
+            }));
+          },
+          null,
+          [] // Fallback seguro
+        );
+        return res.json(result);
+      } catch (error) {
+        logger.warn('Erro ao usar pipeline para temaMes, usando fallback:', { error: error.message });
+        // Continuar para o fallback legado
+      }
+    }
 
     // Garantir que temos data
     mongoFilter.$or = [

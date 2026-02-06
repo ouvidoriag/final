@@ -3,12 +3,28 @@
  */
 
 // Sistema de rotação de chaves da API
-const GEMINI_API_KEYS = (process.env.GEMINI_API_KEY ? [process.env.GEMINI_API_KEY] : []).concat(
-  process.env.GEMINI_API_KEY_2 ? [process.env.GEMINI_API_KEY_2] : [],
-  process.env.GEMINI_API_KEY_3 ? [process.env.GEMINI_API_KEY_3] : [],
-  process.env.GEMINI_API_KEY_4 ? [process.env.GEMINI_API_KEY_4] : [],
-  process.env.GEMINI_API_KEY_5 ? [process.env.GEMINI_API_KEY_5] : []
-).filter(k => k && k.trim());
+const GEMINI_API_KEYS = [
+  process.env.GEMINI_API_KEY,
+  process.env.GEMINI_API_KEY_2,
+  process.env.GEMINI_API_KEY_3,
+  process.env.GEMINI_API_KEY_4,
+  process.env.GEMINI_API_KEY_5,
+  process.env.GEMINI_API_KEY_6,
+  process.env.GEMINI_API_KEY_7,
+  process.env.GEMINI_API_KEY_8,
+  process.env.GEMINI_API_KEY_9,
+  process.env.GEMINI_API_KEY_10,
+  process.env.GEMINI_API_KEY_11,
+  process.env.GEMINI_API_KEY_12,
+  process.env.GEMINI_API_KEY_13,
+  process.env.GEMINI_API_KEY_14,
+  process.env.GEMINI_API_KEY_15,
+  process.env.GEMINI_API_KEY_16,
+  process.env.GEMINI_API_KEY_17,
+  process.env.GEMINI_API_KEY_18,
+  process.env.GEMINI_API_KEY_19,
+  process.env.GEMINI_API_KEY_20
+].filter(Boolean);
 
 let currentKeyIndex = 0;
 
@@ -28,7 +44,7 @@ export function getCurrentGeminiKey() {
 export function isCurrentKeyInCooldown() {
   const cooldownUntil = quotaCooldowns.get(currentKeyIndex);
   if (!cooldownUntil) return false;
-  
+
   if (Date.now() < cooldownUntil) {
     return true; // Ainda em cooldown
   } else {
@@ -56,22 +72,22 @@ export function rotateToNextKey() {
   if (GEMINI_API_KEYS.length <= 1) {
     return false; // Não há outras chaves para rotacionar
   }
-  
+
   const startIndex = currentKeyIndex;
   let attempts = 0;
-  
+
   // Tentar encontrar uma chave que não está em cooldown
   do {
     currentKeyIndex = (currentKeyIndex + 1) % GEMINI_API_KEYS.length;
     attempts++;
-    
+
     // Se encontrou uma chave não em cooldown, usar ela
     if (!isCurrentKeyInCooldown()) {
       console.log(`🔄 Rotacionando para chave ${currentKeyIndex + 1}/${GEMINI_API_KEYS.length}`);
       return true;
     }
   } while (currentKeyIndex !== startIndex && attempts < GEMINI_API_KEYS.length);
-  
+
   // Todas as chaves estão em cooldown
   console.warn(`⚠️ Todas as chaves estão em cooldown (quota excedida)`);
   return false;

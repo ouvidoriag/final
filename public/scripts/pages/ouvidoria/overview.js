@@ -1083,9 +1083,46 @@ async function renderKPIs(summary, dailyData, byMonth) {
     const last30Days = dailyData.slice(-30).map(d => d.count || 0);
     const last12Months = byMonth.slice(-12).map(m => m.count || 0);
 
-    await renderSparkline('sparkTotal', last12Months);
-    await renderSparkline('spark7', last7Days);
-    await renderSparkline('spark30', last30Days);
+    // Calcular KPI de Concluídos
+    const kpiConcluidos = document.getElementById('kpiConcluidos');
+    if (kpiConcluidos) {
+      const statusCounts = summary.statusCounts || [];
+      const completedValues = [
+        'CONCLUÍDO', 'CONCLUIDO',
+        'FECHADO', 'RESOLVIDO',
+        'ENCERRADO', 'FINALIZADO',
+        'ARQUIVADO', 'ATENDIDO'
+      ];
+
+      const completedCount = statusCounts
+        .filter(s => {
+          const status = (s.status || s._id || s.key || '').toUpperCase();
+          return completedValues.some(val => status.includes(val));
+        })
+        .reduce((sum, s) => sum + (s.count || 0), 0);
+
+      const total = summary.total > 0 ? summary.total : 1;
+      const percentage = ((completedCount / total) * 100).toFixed(0);
+      kpiConcluidos.textContent = `${percentage}%`;
+    }
+
+    // Renderizar sparklines
+    // Cores: 0=Cyan, 1=Purple, 2=Green, 3=Yellow/Amber
+
+    // Total (Cyan - índice 0)
+    await renderSparkline('sparkTotal', last12Months, 0);
+
+    // 30 Dias (Purple - índice 1 no array do chartFactory, mas vamos forçar a cor correta)
+    // O chartFactory usa um array de cores. Precisamos garantir que índices batam com CSS.
+    // CSS: Violet (Purple). ChartFactory: 1 é Purple typically.
+    await renderSparkline('spark30', last30Days, 1);
+
+    // 7 Dias (Amber - índice 3)
+    await renderSparkline('spark7', last7Days, 3);
+
+    // Concluídos (Emerald/Green - índice 2)
+    // Usamos last30Days como proxy visual
+    await renderSparkline('sparkConcluidos', last30Days, 2);
   }
 }
 
@@ -1105,7 +1142,7 @@ window.updateKPIsVisualState = updateKPIsVisualState;
  * CORREÇÃO: Garantir que os sparklines não sejam destruídos pelos gráficos principais
  * CORREÇÃO: Aguardar Chart.js estar carregado antes de usar
  */
-async function renderSparkline(canvasId, data) {
+async function renderSparkline(canvasId, data, colorIndex = 0) {
   if (!data || data.length === 0) return;
 
   const canvas = document.getElementById(canvasId);
@@ -1156,7 +1193,7 @@ async function renderSparkline(canvasId, data) {
     pointRadius: 0,
     fill: true,
     tension: 0.4,
-    colorIndex: 0,
+    colorIndex: colorIndex,
     onClick: false,
     chartOptions: {
       plugins: {
@@ -1947,6 +1984,14 @@ async function renderMainCharts(summary, byMonth, byDay, byTheme, byOrgan, byTyp
       }
 
       if (slaData) {
+        // AUTO-HEALING: Se vier zerado (cache corrompido), tentar recarregar sem cache
+        if (!slaData.concluidos && !slaData.vermelho && !slaData.amarelo && !forceRefresh) {
+          if (window.Logger) window.Logger.warn('⚠️ SLA veio zerado do cache, forçando recarga...');
+          slaData = await window.dataLoader?.load('/api/sla/summary', {
+            useDataStore: false, // Forçar bypass do cache
+            ttl: 5 * 60 * 1000
+          });
+        }
         await renderSLAChart(slaData);
       }
     } catch (error) {
@@ -2730,9 +2775,10 @@ async function renderMainCharts(summary, byMonth, byDay, byTheme, byOrgan, byTyp
  * Renderizar gráfico de SLA
  */
 async function renderSLAChart(slaData) {
-  const labels = ['Concluídos', 'Verde (0-30d)', 'Amarelo (31-60d)', 'Vermelho (61+d)'];
+  const labels = ['Concluídas', 'Indeferidas', 'Em Aberto (0-30d)', 'Em Aberto (31-60d)', 'Em Aberto (61+d)'];
   const values = [
     slaData.concluidos || 0,
+    slaData.indeferidos || 0,
     slaData.verdeClaro || 0,
     slaData.amarelo || 0,
     slaData.vermelho || 0
@@ -2753,7 +2799,10 @@ async function renderSLAChart(slaData) {
   const slaInfoEl = document.getElementById('slaInfo');
   if (slaInfoEl) {
     const concluidosPercent = slaWithPercent[0].percent;
-    const emAndamento = total - (slaData.concluidos || 0);
+    const indeferidosPercent = slaWithPercent[1].percent;
+    const emAbertoTotal = (slaData.verdeClaro || 0) + (slaData.amarelo || 0) + (slaData.vermelho || 0);
+    const emAbertoPercent = total > 0 ? ((emAbertoTotal / total) * 100).toFixed(1) : '0.0';
+
     slaInfoEl.innerHTML = `
       <div class="space-y-3">
         <div>
@@ -2763,12 +2812,14 @@ async function renderSLAChart(slaData) {
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div>
-            <div class="text-slate-400 mb-1">Em andamento</div>
-            <div class="text-cyan-300 font-bold">${emAndamento.toLocaleString('pt-BR')}</div>
+            <div class="text-slate-400 mb-1">Indeferidas</div>
+            <div class="text-red-300 font-bold">${(slaData.indeferidos || 0).toLocaleString('pt-BR')}</div>
+            <div class="text-slate-500">${indeferidosPercent}%</div>
           </div>
           <div>
-            <div class="text-slate-400 mb-1">Atrasados</div>
-            <div class="text-red-300 font-bold">${(slaData.vermelho || 0).toLocaleString('pt-BR')}</div>
+            <div class="text-slate-400 mb-1">Em Aberto</div>
+            <div class="text-amber-300 font-bold">${emAbertoTotal.toLocaleString('pt-BR')}</div>
+            <div class="text-slate-500">${emAbertoPercent}%</div>
           </div>
         </div>
       </div>
@@ -2845,6 +2896,62 @@ async function renderSLAChart(slaData) {
     window.errorHandler?.handleError(error, 'renderMainCharts (chartSLA)', {
       showToUser: false
     });
+  }
+}
+
+/**
+ * Renderizar Status Atual (Taxa de Conclusão)
+ * CORREÇÃO: Função estava faltando, causando 0% no card de Concluídos
+ */
+async function renderStatusOverview() {
+  try {
+    // Carregar dados de SLA
+    const slaData = await window.dataLoader?.load('/api/sla/summary', {
+      useDataStore: true,
+      ttl: 5 * 60 * 1000
+    });
+
+    if (!slaData) {
+      if (window.Logger) {
+        window.Logger.warn('⚠️ renderStatusOverview: Dados de SLA não disponíveis');
+      }
+      return;
+    }
+
+    // AUTO-HEALING: Se vier zerado (cache corrompido), tentar recarregar sem cache
+    if (!slaData.concluidos && !slaData.vermelho && !slaData.amarelo) {
+      if (window.Logger) window.Logger.warn('⚠️ SLA veio zerado do cache, forçando recarga...');
+      const freshData = await window.dataLoader?.load('/api/sla/summary', {
+        useDataStore: false, // Forçar bypass do cache
+        ttl: 5 * 60 * 1000
+      });
+      if (freshData) {
+        Object.assign(slaData, freshData);
+      }
+    }
+
+    // Calcular total e taxa de conclusão
+    const total = (slaData.concluidos || 0) + (slaData.verdeClaro || 0) + (slaData.amarelo || 0) + (slaData.vermelho || 0);
+    const taxaConclusao = total > 0 ? ((slaData.concluidos || 0) / total * 100).toFixed(0) : 0;
+
+    // Atualizar elemento no DOM
+    const kpiConcluidosEl = document.getElementById('kpiConcluidos');
+    if (kpiConcluidosEl) {
+      kpiConcluidosEl.textContent = `${taxaConclusao}%`;
+
+      if (window.Logger) {
+        window.Logger.success(`✅ Taxa de Conclusão atualizada: ${taxaConclusao}% (${slaData.concluidos} de ${total})`);
+      }
+    } else {
+      if (window.Logger) {
+        window.Logger.warn('⚠️ Elemento #kpiConcluidos não encontrado no DOM');
+      }
+    }
+  } catch (error) {
+    if (window.Logger) {
+      window.Logger.error('❌ Erro em renderStatusOverview:', error);
+    }
+    window.errorHandler?.handleError(error, 'renderStatusOverview', { showToUser: false });
   }
 }
 
@@ -4067,25 +4174,10 @@ function coletarFiltrosOverview() {
     }
   }
 
-  // Filtro por status
-  const statusFiltro = document.getElementById('filtroStatusOverview')?.value?.trim() || '';
-  if (statusFiltro) {
-    if (statusFiltro === 'concluido') {
-      // Filtrar por status concluído - usar contains para capturar variações
-      filtros.push({
-        field: 'statusDemanda',
-        op: 'contains',
-        value: 'concluíd'
-      });
-    } else if (statusFiltro === 'em-andamento') {
-      // Filtrar por status em andamento
-      filtros.push({
-        field: 'statusDemanda',
-        op: 'contains',
-        value: 'atendimento'
-      });
-    }
-  }
+  // NOTA: Filtro de status foi removido do frontend
+  // O backend já tem a lógica de classificação em getStatusCategory()
+  // O filtro será aplicado diretamente nos endpoints /api/summary e /api/sla/summary
+  // através do parâmetro ?status=concluidas|indeferidas|em-aberto
 
   return filtros;
 }

@@ -21,11 +21,11 @@ export const GREETINGS = {
     'Olá! 👋 Bem-vindo de volta! Como posso ajudar hoje?'
   ],
   continuacao: [
-    'Claro! Vou verificar isso para você.',
-    'Perfeito! Deixa eu analisar isso.',
-    'Entendi! Vou buscar essas informações.',
-    'Ótimo! Vou investigar isso agora.',
-    'Com certeza! Deixa eu verificar.'
+    'Claro! Aqui está o que encontrei.',
+    'Perfeito! Veja o que os dados mostram.',
+    'Entendi! Aqui estão as informações.',
+    'Ótimo! Encontrei isso para você.',
+    'Com certeza! Aqui está a resposta.'
   ]
 };
 
@@ -74,8 +74,8 @@ export const TRANSITIONS = {
   apresentando_dados: [
     'Olhando os dados, vejo que...',
     'Analisando as informações, encontrei que...',
-    'Deixa eu ver o que os dados mostram...',
-    'Vou te mostrar o que encontrei...',
+    'Os dados mostram que...',
+    'Aqui está o que encontrei...',
     'Olha só o que descobri nos dados...',
     'Analisando aqui, vejo que...'
   ],
@@ -165,7 +165,7 @@ export function getVariation(category, type) {
  */
 export function detectUserTone(text) {
   const textLower = text.toLowerCase();
-  
+
   if (textLower.match(/(urgente|urgência|rápido|rapido|agora|imediato)/)) {
     return 'urgente';
   }
@@ -178,7 +178,7 @@ export function detectUserTone(text) {
   if (textLower.match(/(obrigado|obrigada|valeu|grato|gratidao)/)) {
     return 'gratidao';
   }
-  
+
   return 'neutro';
 }
 
@@ -205,27 +205,27 @@ export function getEmpatheticResponse(tone, data) {
  */
 export function generateFollowUp(context, dados, historico) {
   const followUps = [];
-  
+
   // Se há comparação, sugerir aprofundar
   if (dados.comparativo) {
     followUps.push(getVariation(FOLLOW_UPS, 'relacionar'));
   }
-  
+
   // Se há insights preocupantes, sugerir ação
   if (dados.insights && dados.insights.some(i => i.nivel === 'alerta' || i.nivel === 'atencao')) {
     followUps.push(getVariation(FOLLOW_UPS, 'acao'));
   }
-  
+
   // Se há muitos dados, sugerir aprofundar
   if (dados.estatisticasGerais?.total > 1000) {
     followUps.push(getVariation(FOLLOW_UPS, 'aprofundar'));
   }
-  
+
   // Se não há follow-ups específicos, usar genérico
   if (followUps.length === 0) {
     followUps.push(getVariation(FOLLOW_UPS, 'aprofundar'));
   }
-  
+
   return followUps[0];
 }
 
@@ -234,24 +234,24 @@ export function generateFollowUp(context, dados, historico) {
  */
 export function referencePreviousConversation(historico, currentText) {
   if (!historico || historico.length < 4) return null;
-  
+
   // Buscar última pergunta do usuário relevante
   const ultimasPerguntas = historico
     .filter(m => m.sender === 'user')
     .slice(-3)
     .map(m => m.text);
-  
+
   if (ultimasPerguntas.length === 0) return null;
-  
+
   // Detectar se há relação temática
   const temasAnteriores = ultimasPerguntas.join(' ').toLowerCase();
   const temaAtual = currentText.toLowerCase();
-  
+
   // Verificar se há palavras-chave em comum
   const palavrasAnteriores = new Set(temasAnteriores.split(/\s+/).filter(w => w.length > 4));
   const palavrasAtuais = new Set(temaAtual.split(/\s+/).filter(w => w.length > 4));
   const intersecao = [...palavrasAnteriores].filter(w => palavrasAtuais.has(w));
-  
+
   if (intersecao.length > 0) {
     const referencias = [
       'Relacionando com o que você perguntou antes...',
@@ -261,7 +261,7 @@ export function referencePreviousConversation(historico, currentText) {
     ];
     return referencias[Math.floor(Math.random() * referencias.length)];
   }
-  
+
   return null;
 }
 
@@ -270,29 +270,29 @@ export function referencePreviousConversation(historico, currentText) {
  */
 export function humanizeResponse(response, context = {}) {
   let humanized = response;
-  
+
   // Adicionar variações de abertura se for início de conversa
   if (context.isFirstMessage) {
     const greeting = getVariation(GREETINGS, 'primeira_vez');
     humanized = greeting + '\n\n' + humanized;
   }
-  
+
   // Adicionar variações de reconhecimento
   if (context.acknowledgment) {
     const ack = getVariation(ACKNOWLEDGMENTS, context.acknowledgment);
     humanized = ack + ' ' + humanized;
   }
-  
+
   // Adicionar referência a conversa anterior
   if (context.previousReference) {
     humanized = context.previousReference + '\n\n' + humanized;
   }
-  
+
   // Adicionar follow-up proativo
   if (context.followUp) {
     humanized += '\n\n' + context.followUp;
   }
-  
+
   return humanized;
 }
 

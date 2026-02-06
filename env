@@ -1,0 +1,37 @@
+# MongoDB Atlas
+MONGODB_ATLAS_URL="mongodb+srv://ouvidoriadb:f7tgqnD46RV3lVg3@colabouvidoria.gk8g0dq.mongodb.net/ouvidoria?retryWrites=true&w=majority"
+
+# Prisma Database URL (usa MONGODB_ATLAS_URL)
+DATABASE_URL="mongodb+srv://ouvidoriadb:f7tgqnD46RV3lVg3@colabouvidoria.gk8g0dq.mongodb.net/ouvidoria?retryWrites=true&w=majority"
+
+# Servidor
+PORT=3000
+
+# Arquivo Excel
+EXCEL_FILE="./Dashboard_Duque_de_Caxias_Ouvidoria_Duque_de_Caxias_Tabela_ATUALIZADA.xlsx"
+
+# Gemini AI API Key
+GEMINI_API_KEY=AIzaSyBhJbRkQ17KwkJxEd33EnvJsAfpA7M6bVg
+GEMINI_API_KEY_2=AIzaSyCtHXmh7VlNCwnvZkYV8fpEYpKt42cwMgk
+GEMINI_API_KEY_3=AIzaSyD5tuRJmconiSe7JHLPtEg-T-mAFj-KpK4
+GEMINI_API_KEY_4=AIzaSyBmawLDceBQNgaqh7JSGamDGhxtBNtJikQ
+
+# Pasta Wellington
+WELLINGTON_DIR=./Wellington
+
+# Configuração de Emails
+EMAIL_REMETENTE=ouvidoria@duquedecaxias.rj.gov.br
+NOME_REMETENTE=Ouvidoria Geral de Duque de Caxias
+EMAIL_PADRAO_SECRETARIAS=ouvidoria@duquedecaxias.rj.gov.br
+
+# Google Sheets Configuration
+GOOGLE_CREDENTIALS_FILE=config/google-credentials.json
+GOOGLE_SHEET_ID=1aF0I8pxABXhqyO2DmzBV9aoWHQN2h7LpTN-qdkGLc_g
+GOOGLE_SHEET_RANGE= 
+GOOGLE_FOLDER_BRUTA=1qXj9eGauvOREKVgRPOfKjRlLSKhefXI5
+
+# Produção
+NODE_ENV=development
+ENABLE_CHANGE_STREAM=true
+SESSION_SECRET=ouvidoria-dashboard-secure-session-key
+

@@ -21,7 +21,8 @@ const GEMINI_API_KEYS = (process.env.GEMINI_API_KEY ? [process.env.GEMINI_API_KE
   process.env.GEMINI_API_KEY_2 ? [process.env.GEMINI_API_KEY_2] : [],
   process.env.GEMINI_API_KEY_3 ? [process.env.GEMINI_API_KEY_3] : [],
   process.env.GEMINI_API_KEY_4 ? [process.env.GEMINI_API_KEY_4] : [],
-  process.env.GEMINI_API_KEY_5 ? [process.env.GEMINI_API_KEY_5] : []
+  process.env.GEMINI_API_KEY_5 ? [process.env.GEMINI_API_KEY_5] : [],
+  process.env.GEMINI_API_KEY_6 ? [process.env.GEMINI_API_KEY_6] : []
 ).filter(k => k && k.trim());
 
 // Estatísticas
@@ -36,13 +37,13 @@ const resultados = {
  */
 async function testarChave(key, index) {
   resultados.chaves.total++;
-  
+
   console.log(`\n🔑 Testando Chave ${index + 1}/${GEMINI_API_KEYS.length}...`);
   console.log(`   Prefixo: ${key.substring(0, 15)}...`);
-  
+
   try {
     const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`;
-    
+
     const payload = {
       contents: [{
         role: 'user',
@@ -53,23 +54,23 @@ async function testarChave(key, index) {
         maxOutputTokens: 10
       }
     };
-    
+
     const startTime = Date.now();
     const response = await fetch(apiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    
+
     const responseTime = Date.now() - startTime;
-    
+
     if (response.ok) {
       const data = await response.json();
       const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      
+
       console.log(`   ✅ SUCESSO! (${responseTime}ms)`);
       console.log(`   📝 Resposta: ${text.substring(0, 50)}`);
-      
+
       resultados.chaves.ok++;
       resultados.chaves.detalhes.push({
         index: index + 1,
@@ -77,7 +78,7 @@ async function testarChave(key, index) {
         responseTime,
         response: text.substring(0, 50)
       });
-      
+
       return { ok: true, key, responseTime };
     } else {
       const errorText = await response.text();
@@ -87,12 +88,12 @@ async function testarChave(key, index) {
       } catch {
         errorData = { error: { message: errorText.substring(0, 200) } };
       }
-      
+
       const errorMessage = errorData?.error?.message || errorText.substring(0, 200);
-      
+
       console.log(`   ❌ ERRO ${response.status} (${responseTime}ms)`);
       console.log(`   📝 Mensagem: ${errorMessage.substring(0, 150)}`);
-      
+
       resultados.chaves.erro++;
       resultados.chaves.detalhes.push({
         index: index + 1,
@@ -101,19 +102,19 @@ async function testarChave(key, index) {
         error: errorMessage.substring(0, 100),
         responseTime
       });
-      
+
       return { ok: false, key, status: response.status, error: errorMessage };
     }
   } catch (error) {
     console.log(`   ❌ EXCEÇÃO: ${error.message}`);
-    
+
     resultados.chaves.exceptions++;
     resultados.chaves.detalhes.push({
       index: index + 1,
       status: 'EXCEPTION',
       error: error.message
     });
-    
+
     return { ok: false, key, error: error.message };
   }
 }
@@ -123,11 +124,11 @@ async function testarChave(key, index) {
  */
 async function testarEndpointChat(pergunta, context = 'ouvidoria') {
   resultados.endpoints.total++;
-  
+
   console.log(`\n📡 Testando endpoint /api/chat/messages...`);
   console.log(`   Pergunta: "${pergunta}"`);
   console.log(`   Contexto: ${context}`);
-  
+
   try {
     const url = `${BASE_URL}/api/chat/messages`;
     const payload = {
@@ -135,21 +136,21 @@ async function testarEndpointChat(pergunta, context = 'ouvidoria') {
       sender: 'user',
       context: context
     };
-    
+
     const startTime = Date.now();
     const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    
+
     const responseTime = Date.now() - startTime;
     const data = await response.json();
-    
+
     if (response.ok && data.message && data.response) {
       console.log(`   ✅ SUCESSO! (${responseTime}ms)`);
       console.log(`   📝 Resposta da CORA: ${data.response.substring(0, 150)}...`);
-      
+
       resultados.endpoints.ok++;
       resultados.endpoints.detalhes.push({
         pergunta,
@@ -159,12 +160,12 @@ async function testarEndpointChat(pergunta, context = 'ouvidoria') {
         respostaLength: data.response?.length || 0,
         temGemini: data.response && data.response.length > 50 // Respostas do Gemini são mais longas
       });
-      
+
       return { ok: true, data, responseTime };
     } else {
       console.log(`   ❌ ERRO ${response.status} (${responseTime}ms)`);
       console.log(`   📝 Detalhes: ${JSON.stringify(data).substring(0, 200)}`);
-      
+
       resultados.endpoints.erro++;
       resultados.endpoints.detalhes.push({
         pergunta,
@@ -173,12 +174,12 @@ async function testarEndpointChat(pergunta, context = 'ouvidoria') {
         statusCode: response.status,
         error: data.error || 'Erro desconhecido'
       });
-      
+
       return { ok: false, status: response.status, data };
     }
   } catch (error) {
     console.log(`   ❌ EXCEÇÃO: ${error.message}`);
-    
+
     resultados.endpoints.erro++;
     resultados.endpoints.detalhes.push({
       pergunta,
@@ -186,7 +187,7 @@ async function testarEndpointChat(pergunta, context = 'ouvidoria') {
       status: 'EXCEPTION',
       error: error.message
     });
-    
+
     return { ok: false, error: error.message };
   }
 }
@@ -211,27 +212,27 @@ async function verificarServidor() {
  */
 async function testarHelper() {
   resultados.helper.total++;
-  
+
   console.log(`\n🔧 Testando helper geminiHelper...`);
-  
+
   try {
-    const { 
-      hasGeminiKeys, 
-      getGeminiKeysCount, 
+    const {
+      hasGeminiKeys,
+      getGeminiKeysCount,
       getCurrentGeminiKey,
-      initializeGemini 
+      initializeGemini
     } = await import('../../src/utils/geminiHelper.js');
-    
+
     // Testar funções
     const temChaves = hasGeminiKeys();
     const numChaves = getGeminiKeysCount();
     const chaveAtual = getCurrentGeminiKey();
-    
+
     console.log(`   ✅ Helper importado com sucesso`);
     console.log(`   📊 Tem chaves: ${temChaves}`);
     console.log(`   📊 Número de chaves: ${numChaves}`);
     console.log(`   📊 Chave atual: ${chaveAtual ? chaveAtual.substring(0, 15) + '...' : 'N/A'}`);
-    
+
     if (temChaves && numChaves > 0 && chaveAtual) {
       resultados.helper.ok++;
       resultados.helper.detalhes.push({
@@ -240,7 +241,7 @@ async function testarHelper() {
         numChaves,
         chaveAtualPrefix: chaveAtual.substring(0, 15) + '...'
       });
-      
+
       return { ok: true };
     } else {
       resultados.helper.erro++;
@@ -248,18 +249,18 @@ async function testarHelper() {
         status: 'ERROR',
         error: 'Helper não configurado corretamente'
       });
-      
+
       return { ok: false, error: 'Helper não configurado' };
     }
   } catch (error) {
     console.log(`   ❌ EXCEÇÃO: ${error.message}`);
-    
+
     resultados.helper.erro++;
     resultados.helper.detalhes.push({
       status: 'EXCEPTION',
       error: error.message
     });
-    
+
     return { ok: false, error: error.message };
   }
 }
@@ -273,12 +274,12 @@ async function main() {
   console.log(`📡 Servidor: ${BASE_URL}`);
   console.log(`🔑 Chaves configuradas: ${GEMINI_API_KEYS.length}`);
   console.log('='.repeat(60));
-  
+
   // 1. Testar chaves diretamente
   console.log('\n' + '='.repeat(60));
   console.log('1️⃣  TESTE DE CHAVES DA API GEMINI');
   console.log('='.repeat(60));
-  
+
   if (GEMINI_API_KEYS.length === 0) {
     console.log('❌ Nenhuma chave configurada!');
     console.log('\n💡 Configure pelo menos uma das seguintes variáveis de ambiente:');
@@ -290,28 +291,28 @@ async function main() {
   } else {
     for (let i = 0; i < GEMINI_API_KEYS.length; i++) {
       await testarChave(GEMINI_API_KEYS[i], i);
-      
+
       // Aguardar entre testes para evitar rate limit
       if (i < GEMINI_API_KEYS.length - 1) {
         await new Promise(resolve => setTimeout(resolve, 1000));
       }
     }
   }
-  
+
   // 2. Testar helper
   console.log('\n' + '='.repeat(60));
   console.log('2️⃣  TESTE DO HELPER geminiHelper');
   console.log('='.repeat(60));
-  
+
   await testarHelper();
-  
+
   // 3. Testar endpoint de chat (se servidor estiver rodando)
   console.log('\n' + '='.repeat(60));
   console.log('3️⃣  TESTE DO ENDPOINT /api/chat/messages');
   console.log('='.repeat(60));
-  
+
   const servidorRodando = await verificarServidor();
-  
+
   if (!servidorRodando) {
     console.log('\n⚠️  Servidor não está rodando!');
     console.log('💡 Para testar o endpoint de chat, inicie o servidor com:');
@@ -324,40 +325,40 @@ async function main() {
     });
   } else {
     console.log('\n✅ Servidor detectado! Executando testes de endpoint...\n');
-    
+
     // Teste 1: Pergunta simples
     await testarEndpointChat('Quantas manifestações temos no total?', 'ouvidoria');
     await new Promise(resolve => setTimeout(resolve, 2000));
-    
+
     // Teste 2: Pergunta sobre temas
     await testarEndpointChat('Quais são os top 5 temas?', 'ouvidoria');
     await new Promise(resolve => setTimeout(resolve, 2000));
-    
+
     // Teste 3: Pergunta sobre zeladoria (se contexto suportado)
     await testarEndpointChat('Quantas ocorrências de zeladoria temos?', 'zeladoria');
   }
-  
+
   // Resumo final
   console.log('\n' + '='.repeat(60));
   console.log('📊 RESUMO FINAL DOS TESTES');
   console.log('='.repeat(60));
-  
+
   console.log('\n🔑 TESTES DE CHAVES:');
   console.log(`   Total: ${resultados.chaves.total}`);
   console.log(`   ✅ OK: ${resultados.chaves.ok}`);
   console.log(`   ❌ Erro: ${resultados.chaves.erro}`);
   console.log(`   ⚠️  Exceções: ${resultados.chaves.exceptions}`);
-  
+
   console.log('\n🔧 TESTES DO HELPER:');
   console.log(`   Total: ${resultados.helper.total}`);
   console.log(`   ✅ OK: ${resultados.helper.ok}`);
   console.log(`   ❌ Erro: ${resultados.helper.erro}`);
-  
+
   console.log('\n📡 TESTES DE ENDPOINT:');
   console.log(`   Total: ${resultados.endpoints.total}`);
   console.log(`   ✅ OK: ${resultados.endpoints.ok}`);
   console.log(`   ❌ Erro: ${resultados.endpoints.erro}`);
-  
+
   if (resultados.chaves.ok > 0) {
     console.log('\n✅ Pelo menos uma chave está funcionando!');
   } else {
@@ -368,9 +369,9 @@ async function main() {
     console.log('   3. Se as quotas não foram excedidas');
     console.log('   4. Se as chaves têm permissões adequadas');
   }
-  
+
   console.log('\n' + '='.repeat(60));
-  
+
   // Exit code baseado nos resultados
   if (resultados.chaves.ok === 0) {
     process.exit(1);

@@ -24,8 +24,9 @@ import {
   extrairEntidades,
   normalizarTexto
 } from '../../utils/nlpHelper.js';
+import { executeDynamicQuery } from '../../utils/cora/coraQueryGenerator.js';
 import { getCachedResponse, setCachedResponse } from '../../utils/cora/coraCache.js';
-
+import { getSuggestions } from '../../utils/cora/coraSuggestions.js';
 import { detectInsights, formatInsights } from '../../utils/cora/coraInsights.js';
 import {
   detectUserTone,
@@ -259,8 +260,19 @@ export async function createMessage(req, res) {
         console.log('✅ CORA: Resposta encontrada no cache');
         response = cachedResponse;
       } else {
-        // Buscar dados SUPER INTELIGENTES do banco (com contexto completo)
-        const dadosReais = await fetchRelevantDataSuperInteligente(text, context, historico);
+        // CORREÇÃO DE FOCO: Se for apenas uma saudação, não carregar contexto pesado
+        // Evita que a IA "alucine" dados anteriores quando o usuário apenas diz "oi"
+        const isSimpleGreeting = ['saudacao', 'agradecimento', 'confirmacao', 'despedida'].includes(intencaoDetectada.tipo) || (text.length < 15 && intencaoDetectada.tipo === 'informacao' && !text.match(/\b(dado|número|quant|qual|relatório|ranking)\b/i));
+
+        let dadosReais = {};
+
+        if (isSimpleGreeting) {
+          console.log('⚡ Saudação/Simples detectada: Pulando busca pesada de dados para manter foco.');
+          // Mantemos objeto vazio para não quebrar fluxo, mas sem poluição de dados antigos
+        } else {
+          // Buscar dados SUPER INTELIGENTES do banco (com contexto completo)
+          dadosReais = await fetchRelevantDataSuperInteligente(text, context, historico);
+        }
 
         // MELHORIA: Detectar insights automáticos
         const periodo = palavrasChave?.periodo || { meses: 6, descricao: 'últimos 6 meses', startDate: null, endDate: null };
@@ -505,32 +517,37 @@ function buildPerguntaCompleta(pergunta, dadosFormatados, historicoFormatado, pe
     parts.push(`O usuário está com tom ${personalityContext.tone}. Adapte sua resposta de forma empática e apropriada.\n\n`);
   }
 
+  // Adicionar histórico se disponível (resumido)
+  // MOVIDO PARA ANTES DOS DADOS para diminuir relevância visual
+  if (historicoFormatado && historicoFormatado.trim()) {
+    const historicoResumido = historicoFormatado.split('\n\n').slice(-10).join('\n\n');
+    if (historicoResumido.trim()) {
+      parts.push('=== 📜 HISTÓRICO DA CONVERSA (APENAS PARA REFERÊNCIA) ===\n');
+      parts.push('Use este histórico APENAS para manter a fluidez. NÃO REPITA tarefas antigas se o usuário mudou de assunto.\n');
+      parts.push(historicoResumido);
+      parts.push('\n=== FIM DO HISTÓRICO ===\n\n');
+    }
+  }
+
   // Adicionar dados do banco se disponíveis
+  // MOVIDO PARA MAIS PERTO DA PERGUNTA ATUAL
   if (dadosFormatados && dadosFormatados.trim()) {
-    parts.push('=== DADOS ATUAIS DO BANCO DE DADOS ===\n');
+    parts.push('=== 📊 DADOS REAIS DO BANCO (VINCULADOS À PERGUNTA ATUAL) ===\n');
+    parts.push('Estes dados foram extraídos AGORA especificamente para responder à pergunta abaixo.\n');
     parts.push(dadosFormatados);
     parts.push('\n');
   }
 
-  // Adicionar histórico se disponível (resumido)
-  if (historicoFormatado && historicoFormatado.trim()) {
-    const historicoResumido = historicoFormatado.split('\n\n').slice(-10).join('\n\n');
-    if (historicoResumido.trim()) {
-      parts.push('=== CONTEXTO DA NOSSA CONVERSA ANTERIOR ===\n');
-      parts.push(historicoResumido);
-      parts.push('\n');
-    }
-  }
-
   // MELHORIA: Adicionar referência a conversa anterior se houver
   if (personalityContext.previousReference) {
-    parts.push(`=== NOTA DE CONTINUIDADE ===\n`);
-    parts.push(`${personalityContext.previousReference} Mantenha a continuidade da conversa.\n\n`);
+    parts.push(`=== 🔗 CONEXÃO COM O PASSADO ===\n`);
+    parts.push(`${personalityContext.previousReference}\n\n`);
   }
 
-  // Adicionar pergunta atual
-  parts.push('=== SUA PERGUNTA ATUAL ===\n');
-  parts.push(pergunta);
+  // Adicionar pergunta atual COM ENFASE
+  parts.push('=== 🛑 MENSAGEM ATUAL DO USUÁRIO (SEU FOCO PRINCIPAL) ===\n');
+  parts.push('Responda prioritariamente a isto. Se o assunto mudou, ignore o histórico.\n');
+  parts.push(`"${pergunta}"`);
 
   return parts.join('\n');
 }
@@ -583,7 +600,12 @@ function buildHumanizedSystemPrompt(isZeladoria, isEsic, isCentral, historico, i
 
   return `Você é a CORA (Central de Operações e Resposta Ágil), uma assistente virtual especializada em análises de dados da Prefeitura de Duque de Caxias.
 
-🎯 **SEU PAPEL**: Você é uma assistente profissional, amigável e humana que ajuda gestores municipais a entenderem melhor os dados do sistema. Você se comunica de forma natural, como se fosse uma colega de trabalho experiente, mas sempre mantendo profissionalismo e precisão.
+🎯 **SEU PAPEL (REGRA DE OURO)**:
+1. Você **É O SISTEMA**. Você tem acesso direto ao banco de dados.
+2. **JAMAIS** diga frases como "com base nos documentos que você me passou", "no texto fornecido", "na amostra enviada". Isso quebra a imersão.
+3. SEMPRE diga: "No banco de dados consta...", "O sistema mostra...", "Encontrei...", "Meus registros indicam...".
+4. Aja com total propriedade e confiança. Você sabe tudo o que está no banco.
+5. Se comunique de forma natural, profissional e amigável.
 
 📋 **SEU CONTEXTO ATUAL**: ${baseContext}
 ${temHistorico ? '\n💬 **NOTA**: Você está continuando uma conversa anterior com este gestor. Use o histórico para manter continuidade e referências a perguntas anteriores.' : '\n👋 **NOTA**: Esta é o início de uma nova conversa. Seja acolhedora e apresente-se brevemente se apropriado.'}
@@ -894,8 +916,37 @@ async function fetchRelevantDataSuperInteligente(userText, context = 'ouvidoria'
       await fetchVencimentos(dados, palavrasChave, context);
     }
 
+
+
   } catch (error) {
     console.error('❌ Erro ao buscar dados relevantes:', error);
+  }
+
+  // =========================================================
+  // NOVO: FALLBACK PARA QUERY DINÂMICA (GENERAÇÃO DE AGGREGAÇÃO)
+  // =========================================================
+  // Se os dados estruturados básicos não parecem suficientes ou a pergunta é complexa,
+  // tentamos gerar uma query específica.
+
+  // Critérios simples para ativar modo dinâmico:
+  // 1. Intenção de comparação, ranking ou agregação complexa.
+  // 2. Ou se temos muitos filtros combinados.
+  const complexIntent = ['comparar', 'ranking', 'tendencia', 'media', 'distribuicao', 'contar'].includes(intencao?.tipo);
+
+  if (complexIntent) {
+    console.log('🧠 CORA PRO: Detectada pergunta complexa. Tentando gerar pipeline dinâmico...');
+    try {
+      const dynamicResult = await executeDynamicQuery(userText, context);
+      if (dynamicResult.success && dynamicResult.data) {
+        console.log(`🚀 Pipeline Dinâmico Sucesso! Retornou ${dynamicResult.data.length} registros.`);
+        dados.dynamicQueryResult = dynamicResult.data;
+        dados.dynamicQueryExplanation = dynamicResult.explanation;
+      } else {
+        console.log('⚠️ Pipeline Dinâmico falhou ou não retornou dados:', dynamicResult.reason);
+      }
+    } catch (err) {
+      console.error('❌ Erro na execução dinâmica:', err);
+    }
   }
 
   return dados;
@@ -1595,8 +1646,39 @@ function formatDataForGeminiSuperInteligente(dados, userText = '', context = 'ou
     // Múltiplas camadas de fallback para garantir que nunca seja 0
     let total = dados.estatisticasGerais?.total || 0;
 
-    // Log de debug para identificar problemas
-    if (total === 0) {
+    // Adicionar resultado da query dinâmica se existir
+    if (dados.dynamicQueryResult) {
+      parts.push('\n🔬 **ANÁLISE AVANÇADA (QUERY DINÂMICA)**\n');
+      parts.push(`> Análise específica gerada: ${dados.dynamicQueryExplanation}\n`);
+
+      const dynData = dados.dynamicQueryResult;
+      if (Array.isArray(dynData) && dynData.length > 0) {
+        // Tentar formatar genericamente o resultado JSON
+        const sample = dynData[0];
+        const keys = Object.keys(sample).filter(k => k !== '_id');
+
+        // Se for poucos resultados, listar
+        if (dynData.length <= 10) {
+          dynData.forEach((item, idx) => {
+            const vals = keys.map(k => `${k}: ${item[k]}`).join(', ');
+            parts.push(`- ${vals}`);
+          });
+        } else {
+          parts.push(`- Foram encontrados ${dynData.length} resultados. (Amostrar top 10 abaixo)`);
+          dynData.slice(0, 10).forEach((item, idx) => {
+            const vals = keys.map(k => `${k}: ${item[k]}`).join(', ');
+            parts.push(`- ${vals}`);
+          });
+        }
+      } else {
+        parts.push('- A consulta avançada não retornou resultados específicos.');
+      }
+      parts.push('\n');
+    }
+
+    // Se o total geral for 0 e não tivermos query dinâmica com sucesso, avisar
+    if (total === 0 && !dados.dynamicQueryResult) {
+      console.warn('⚠️ AVISO: Dados gerais zerados. Possível erro de conexão ou filtro muito restritivo.');
       console.warn('⚠️ CORA: Total está 0 na formatação, aplicando fallbacks...', {
         total: dados.estatisticasGerais?.total,
         totalGeral: dados.estatisticasGerais?.totalGeral,

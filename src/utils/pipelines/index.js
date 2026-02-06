@@ -10,4 +10,5 @@ export { buildAssuntoPipeline } from './assunto.js';
 export { buildCategoriaPipeline } from './categoria.js';
 export { buildBairroPipeline } from './bairro.js';
 export { buildOrgaoMesPipeline } from './orgaoMes.js';
+export { buildTemaMesPipeline } from './temaMes.js';
 

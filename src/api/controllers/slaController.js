@@ -8,23 +8,26 @@
  */
 
 import { withCache } from '../../utils/formatting/responseHelper.js';
-import { getDataCriacao, isConcluido, getTempoResolucaoEmDias, addMesFilterMongo } from '../../utils/formatting/dateUtils.js';
+import { getDataCriacao, isConcluido, isIndeferido, getStatusCategory, getTempoResolucaoEmDias, addMesFilterMongo } from '../../utils/formatting/dateUtils.js';
 import Record from '../../models/Record.model.js';
 import { logger } from '../../utils/logger.js';
 
 /**
  * GET /api/sla/summary
- * Resumo de SLA: concluídos, verde claro (0-30), amarelo (31-60), vermelho (61+)
+ * Resumo de SLA: concluídos, indeferidos, em aberto (por tempo)
+ * Query params: servidor, unidadeCadastro, meses, status
  */
 export async function slaSummary(req, res) {
   const servidor = req.query.servidor;
   const unidadeCadastro = req.query.unidadeCadastro;
   const meses = req.query.meses ? (Array.isArray(req.query.meses) ? req.query.meses : [req.query.meses]) : null;
+  const statusFilter = req.query.status; // 'concluidas', 'indeferidas', 'em-aberto'
 
-  const key = servidor ? `sla:servidor:${servidor}:v4` :
-    unidadeCadastro ? `sla:uac:${unidadeCadastro}:v4` :
-      meses ? `sla:meses:${meses.sort().join(',')}:v4` :
-        'sla:v4';
+  const statusKey = statusFilter ? `:status:${statusFilter}` : '';
+  const key = servidor ? `sla:servidor:${servidor}${statusKey}:v5` :
+    unidadeCadastro ? `sla:uac:${unidadeCadastro}${statusKey}:v5` :
+      meses ? `sla:meses:${meses.sort().join(',')}${statusKey}:v5` :
+        `sla${statusKey}:v5`;
 
   // Cache de 5 horas (dados de SLA seguem o mesmo ritmo de atualização)
   // Timeout de 90s para evitar 504 em cálculos pesados (alinhado com dataLoader)
@@ -68,22 +71,38 @@ export async function slaSummary(req, res) {
       .limit(20000)
       .lean();
 
-    // Buckets: concluídos (verde escuro), verde claro (0-30), amarelo (31-60), vermelho (61+)
+    // Buckets: concluídos, indeferidos, em aberto (por tempo de resolução)
     const buckets = {
-      concluidos: 0,      // Verde escuro
-      verdeClaro: 0,      // 0-30 dias
-      amarelo: 0,         // 31-60 dias
-      vermelho: 0         // 61+ dias (atraso)
+      concluidos: 0,      // Concluídas
+      indeferidos: 0,     // Indeferidas
+      verdeClaro: 0,      // Em aberto: 0-30 dias
+      amarelo: 0,         // Em aberto: 31-60 dias
+      vermelho: 0         // Em aberto: 61+ dias (atraso)
     };
 
     for (const r of rows) {
-      // Se está concluído, marcar como verde escuro
-      if (isConcluido(r)) {
+      const categoria = getStatusCategory(r);
+
+      // FILTRO DE STATUS: Se um filtro foi aplicado, processar apenas registros da categoria
+      if (statusFilter) {
+        if (statusFilter === 'concluidas' && categoria !== 'concluida') continue;
+        if (statusFilter === 'indeferidas' && categoria !== 'indeferida') continue;
+        if (statusFilter === 'em-aberto' && categoria !== 'em-aberto') continue;
+      }
+
+      // Se está concluído, marcar como concluído
+      if (categoria === 'concluida') {
         buckets.concluidos += 1;
         continue;
       }
 
-      // Se não está concluído, calcular tempo de resolução usando sistema global
+      // Se está indeferido, marcar como indeferido
+      if (categoria === 'indeferida') {
+        buckets.indeferidos += 1;
+        continue;
+      }
+
+      // Se está em aberto, calcular tempo de resolução usando sistema global
       const tempoResolucao = getTempoResolucaoEmDias(r, true);
 
       // Se não conseguir calcular pelo tempo, calcular dias desde criação
